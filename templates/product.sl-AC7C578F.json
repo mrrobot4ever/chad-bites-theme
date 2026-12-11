@@ -21,18 +21,18 @@
       "settings": {
         "meta_shipping": "Fast + Free Shipping",
         "meta_guarantee": "90-Day Money-Back Guarantee",
-        "desc_text": "<p>✅ 8 Powerful Ingredients<\/p><p>❌ Zero Fillers + Zero BS<\/p><p>✌️ 2 Gummies Per Day&nbsp;<br\/><\/p><p>&nbsp;🇺🇸 Made in the USA<\/p>",
-        "desc_image": "shopify:\/\/shop_images\/wo-Chadbite_-_gummy_close_up.webp",
+        "desc_text": "<p>✅ 8 Powerful Ingredients</p><p>❌ Zero Fillers + Zero BS</p><p>✌️ 2 Gummies Per Day&nbsp;<br/></p><p>&nbsp;🇺🇸 Made in the USA</p>",
+        "desc_image": "shopify://shop_images/wo-Chadbite_-_gummy_close_up.webp",
         "option1_title": "BUY 2 GET 1 FREE",
         "option1_subtitle": "Delivered Every 90 Days",
         "option1_variant_id": "50559936594231",
-        "option1_price_tag": "$0.97 \/ Day",
+        "option1_price_tag": "$0.97 / Day",
         "option1_supply": "90 DAY SUPPLY",
         "option1_selling_plan": "12120949047",
         "option2_title": "BUY 1 BOTTLE",
         "option2_subtitle": "Delivered Every 30 Days",
         "option2_variant_id": "50559936561463",
-        "option2_price_tag": "$1.46 \/ Day",
+        "option2_price_tag": "$1.46 / Day",
         "option2_supply": "30 DAY SUPPLY",
         "option2_selling_plan": "12124750135",
         "show_arrows": true
@@ -44,91 +44,91 @@
         "result_image_jgNKRG": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_30s_hvac_dad_birthday_bbq.webp",
+            "image": "shopify://shop_images/testmax_ba_white_30s_hvac_dad_birthday_bbq.webp",
             "alt": "Result"
           }
         },
         "result_image_Qw8i3g": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_30s_tattoo_artist_shop_mirror.webp",
+            "image": "shopify://shop_images/testmax_ba_white_30s_tattoo_artist_shop_mirror.webp",
             "alt": "Result"
           }
         },
         "result_image_Ap69h7": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_50s_concrete_finisher_lake_dock.webp",
+            "image": "shopify://shop_images/testmax_ba_white_50s_concrete_finisher_lake_dock.webp",
             "alt": "Result"
           }
         },
         "result_image_74hAqE": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_50s_trucker_semi.webp",
+            "image": "shopify://shop_images/testmax_ba_white_50s_trucker_semi.webp",
             "alt": "Result"
           }
         },
         "result_image_4NGxkG": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_50s_trucker_fourth_of_july.webp",
+            "image": "shopify://shop_images/testmax_ba_white_50s_trucker_fourth_of_july.webp",
             "alt": "Result"
           }
         },
         "result_image_KhRqbB": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_50s_retired_cop_fishing.webp",
+            "image": "shopify://shop_images/testmax_ba_white_50s_retired_cop_fishing.webp",
             "alt": "Result"
           }
         },
         "result_image_gWxELa": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_40s_lineman_pool_party.webp",
+            "image": "shopify://shop_images/testmax_ba_white_40s_lineman_pool_party.webp",
             "alt": "Result"
           }
         },
         "result_image_XPH6kG": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_50s_hunter_bathroom_mirror.webp",
+            "image": "shopify://shop_images/testmax_ba_white_50s_hunter_bathroom_mirror.webp",
             "alt": "Result"
           }
         },
         "result_image_7DPnJQ": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_40s_construction_planet_fitness_mirror.webp",
+            "image": "shopify://shop_images/testmax_ba_white_40s_construction_planet_fitness_mirror.webp",
             "alt": "Result"
           }
         },
         "result_image_pqJhBA": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_40s_disneyland_gym_mirror.webp",
+            "image": "shopify://shop_images/testmax_ba_white_40s_disneyland_gym_mirror.webp",
             "alt": "Result"
           }
         },
         "result_image_JBkA3w": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_black_50s_east_coast_og_bathroom_mirror.webp",
+            "image": "shopify://shop_images/testmax_ba_black_50s_east_coast_og_bathroom_mirror.webp",
             "alt": "Result"
           }
         },
         "result_image_kMPbaK": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_black_50s_cookout_og.webp",
+            "image": "shopify://shop_images/testmax_ba_black_50s_cookout_og.webp",
             "alt": "Result"
           }
         },
         "result_image_jeGAn8": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/testmax_ba_white_30s_warehouse_mirror_vegas_pool.webp",
+            "image": "shopify://shop_images/testmax_ba_white_30s_warehouse_mirror_vegas_pool.webp",
             "alt": "Result"
           }
         }
@@ -148,6 +148,7 @@
         "result_image_kMPbaK",
         "result_image_jeGAn8"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Real Guys, Real Results",
         "subtext": "Thousands of guys just like you have boosted their T quickly, easily, and naturally with Chad Bites."
@@ -345,7 +346,7 @@
       "settings": {
         "heading": "HIGH T MADE EASY",
         "subtext": "Pro Athletes Have Been Using This Stack for Years Because They Can't Touch TRT. Now It's in a Blackberry Gummy",
-        "product_image": "shopify:\/\/shop_images\/Blue_Gummies_Pouch_in_Electric_Light.png",
+        "product_image": "shopify://shop_images/Blue_Gummies_Pouch_in_Electric_Light.png",
         "cta_text": "GET 1 BOTTLE FREE",
         "cta_url": ""
       }
@@ -357,9 +358,9 @@
         "heading_line1": "THE DECLINE OF T:",
         "heading_line2": "A MODERN EPIDEMIC",
         "chart_alt": "T levels with Chad Bites",
-        "paragraph_1": "<p><strong>Test levels<\/strong> have been dropping by 1% every year since 1980. Stress, poor sleep, processed diets, and toxins are destroying natural hormone production.<\/p>",
-        "paragraph_2": "<p>The impact? Low test drains energy, strength, and focus—making it harder to perform at your best in life and the gym.<\/p>",
-        "paragraph_3": "<p><strong>The good news:<\/strong> Chad Bites helps you reclaim your edge with natural test support for energy, focus, and strength.<\/p>"
+        "paragraph_1": "<p><strong>Test levels</strong> have been dropping by 1% every year since 1980. Stress, poor sleep, processed diets, and toxins are destroying natural hormone production.</p>",
+        "paragraph_2": "<p>The impact? Low test drains energy, strength, and focus—making it harder to perform at your best in life and the gym.</p>",
+        "paragraph_3": "<p><strong>The good news:</strong> Chad Bites helps you reclaim your edge with natural test support for energy, focus, and strength.</p>"
       }
     },
     "faq_XBMnmz": {
@@ -457,7 +458,7 @@
       "type": "apps",
       "blocks": {
         "stamped_reviews_main_widget_HRhTBN": {
-          "type": "shopify:\/\/apps\/stamped-reviews\/blocks\/main-widget\/a103faaf-2125-4b0e-89fa-de5149736723",
+          "type": "shopify://apps/stamped-reviews/blocks/main-widget/a103faaf-2125-4b0e-89fa-de5149736723",
           "settings": {
             "animation": true,
             "tags_exclude": "",
