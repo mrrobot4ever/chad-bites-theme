@@ -171,7 +171,7 @@
           row += '<div style="font-weight:600;font-size:0.9rem;">' + (item.variant_title || item.product_title) + '</div>';
           row += '<button onclick="removeCartItem(\''+item.key+'\');" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;padding:0 0 0 8px;font-size:1.1rem;line-height:1;" aria-label="Remove">&times;</button>';
           row += '</div>';
-          row += '<div style="color:var(--color-text-muted);font-size:0.8rem;">Qty: ' + item.quantity + '</div>';
+          row += '';
           var priceHtml = '';
           var compareAt = 0;
           var cached = compareAtCache[item.handle];
@@ -185,7 +185,12 @@
             priceHtml += '<span style="color:var(--color-text-muted);text-decoration:line-through;font-weight:400;font-size:0.85rem;margin-right:6px;">$' + (compareAt / 100).toFixed(2) + '</span>';
           }
           priceHtml += '<span style="font-weight:700;font-size:0.9rem;">$' + (item.final_line_price / 100).toFixed(2) + '</span>';
-          row += '<div style="margin-top:4px;">' + priceHtml + '</div>';
+          var qtyHtml = '<div style="display:flex;align-items:center;gap:6px;">';
+          qtyHtml += '<button onclick="changeCartQty(\'' + item.key + '\',' + (item.quantity - 1) + ')" class="cart-qty-btn" aria-label="Decrease">-</button>';
+          qtyHtml += '<span style="font-size:0.85rem;min-width:1.2em;text-align:center;">' + item.quantity + '</span>';
+          qtyHtml += '<button onclick="changeCartQty(\'' + item.key + '\',' + (item.quantity + 1) + ')" class="cart-qty-btn" aria-label="Increase">+</button>';
+          qtyHtml += '</div>';
+          row += '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">' + priceHtml + qtyHtml + '</div>';
           row += '</div></div>';
           if (item.variant_id === MYSTERY_GIFT_VARIANT) {
             giftHtml += row;
@@ -274,6 +279,16 @@
         })
         .catch(function() { mysteryGiftBusy = false; });
       }
+    }
+    function changeCartQty(key, qty) {
+      if (qty < 0) qty = 0;
+      fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: key, quantity: qty })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(cart) { updateCartDrawer(cart); });
     }
     function removeCartItem(key) {
       fetch('/cart/change.js', {
