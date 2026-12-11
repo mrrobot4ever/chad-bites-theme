@@ -11,7 +11,7 @@
         {% for block in image_blocks %}
           <div class="rr-carousel-item" {{ block.shopify_attributes }}>
             {% if block.settings.image != blank %}
-              <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.alt | default: 'Result' }}" loading="lazy">
+              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.alt | default: 'Result' }}" loading="lazy">
             {% else %}
               <div class="rr-carousel-placeholder"></div>
             {% endif %}
@@ -20,7 +20,7 @@
         {% for block in image_blocks %}
           <div class="rr-carousel-item" aria-hidden="true">
             {% if block.settings.image != blank %}
-              <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.alt | default: 'Result' }}" loading="lazy">
+              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.alt | default: 'Result' }}" loading="lazy">
             {% else %}
               <div class="rr-carousel-placeholder"></div>
             {% endif %}
@@ -119,15 +119,15 @@
   }
   .rr-carousel-item {
     flex-shrink: 0;
-    width: calc(100% / 3.5);
-    padding: 0 4px;
+    width: calc(100% / 2);
+    padding: 0 6px;
     box-sizing: border-box;
   }
   .rr-carousel-item img {
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 14px;
     display: block;
   }
   .rr-carousel-placeholder {
@@ -139,12 +139,12 @@
 
   @media (min-width: 768px) {
     .rr-carousel-item {
-      width: calc(100% / 5);
+      width: calc(100% / 3);
     }
   }
   @media (min-width: 1024px) {
     .rr-carousel-item {
-      width: calc(100% / 7);
+      width: calc(100% / 4.5);
     }
     .real-results-heading {
       font-size: 2.4rem;
