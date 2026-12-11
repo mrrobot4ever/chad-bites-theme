@@ -3369,3 +3369,24 @@ ul, ol { list-style: none; }
   border-color: rgba(255,255,255,0.4);
   background: rgba(255,255,255,0.1);
 }
+
+/* Cart urgency timer */
+.cart-urgency {
+  border: 1px solid #ef4444;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--color-text);
+  text-align: center;
+  line-height: 1.5;
+}
+.cart-urgency-timer {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  color: #ef4444;
+}
+.cart-urgency--expired {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
