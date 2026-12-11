@@ -1,0 +1,197 @@
+<section class="real-results-section" data-section-id="{{ section.id }}">
+  <div class="real-results-inner">
+    <h2 class="real-results-heading">{{ section.settings.heading | default: "Real Guys, Real Results" }}</h2>
+    <p class="real-results-subtext">{{ section.settings.subtext | default: "Thousands of guys just like you have boosted their T quickly, easily, and naturally with Chad Bites." }}</p>
+  </div>
+
+  {% assign image_blocks = section.blocks %}
+  {% if image_blocks.size > 0 %}
+    <div class="rr-carousel-wrapper">
+      <div class="rr-carousel" id="rr-carousel-{{ section.id }}">
+        {% for block in image_blocks %}
+          <div class="rr-carousel-item" {{ block.shopify_attributes }}>
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.alt | default: 'Result' }}" loading="lazy">
+            {% else %}
+              <div class="rr-carousel-placeholder"></div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        {% for block in image_blocks %}
+          <div class="rr-carousel-item" aria-hidden="true">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.alt | default: 'Result' }}" loading="lazy">
+            {% else %}
+              <div class="rr-carousel-placeholder"></div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<script>
+(function() {
+  var carousel = document.getElementById('rr-carousel-{{ section.id }}');
+  if (!carousel) return;
+
+  var items = carousel.querySelectorAll('.rr-carousel-item');
+  var totalItems = items.length;
+  var realCount = totalItems / 2;
+  var scrollSpeed = 2100;
+  var position = 0;
+  var itemWidth;
+  var isHovered = false;
+
+  function getItemWidth() {
+    var item = carousel.querySelector('.rr-carousel-item');
+    if (item) {
+      var style = getComputedStyle(item);
+      var margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+      itemWidth = item.offsetWidth + margin;
+    }
+  }
+
+  function resetPosition() {
+    var maxScroll = itemWidth * realCount;
+    if (position >= maxScroll) {
+      position = 0;
+      carousel.style.transition = 'none';
+      carousel.style.transform = 'translateX(-' + position + 'px)';
+      carousel.offsetHeight;
+    }
+  }
+
+  function advance() {
+    if (isHovered) return;
+    getItemWidth();
+    position += itemWidth;
+    carousel.style.transition = 'transform 0.6s ease';
+    carousel.style.transform = 'translateX(-' + position + 'px)';
+    setTimeout(resetPosition, 650);
+  }
+
+  carousel.addEventListener('mouseenter', function() { isHovered = true; });
+  carousel.addEventListener('mouseleave', function() { isHovered = false; });
+
+  getItemWidth();
+  window.addEventListener('resize', getItemWidth);
+  setInterval(advance, scrollSpeed);
+})();
+</script>
+
+<style>
+  .real-results-section {
+    padding: 60px 0 48px;
+    overflow: hidden;
+  }
+  .real-results-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 24px;
+    margin-bottom: 32px;
+  }
+  .real-results-heading {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    margin: 0 0 12px;
+  }
+  .real-results-subtext {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .rr-carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+  .rr-carousel {
+    display: flex;
+    will-change: transform;
+  }
+  .rr-carousel-item {
+    flex-shrink: 0;
+    width: calc(100% / 3.5);
+    padding: 0 4px;
+    box-sizing: border-box;
+  }
+  .rr-carousel-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+  }
+  .rr-carousel-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+  }
+
+  @media (min-width: 768px) {
+    .rr-carousel-item {
+      width: calc(100% / 5);
+    }
+  }
+  @media (min-width: 1024px) {
+    .rr-carousel-item {
+      width: calc(100% / 7);
+    }
+    .real-results-heading {
+      font-size: 2.4rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Real Results",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Real Guys, Real Results"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Thousands of guys just like you have boosted their T quickly, easily, and naturally with Chad Bites."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "result_image",
+      "name": "Result Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (square recommended)"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text",
+          "default": "Result"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Real Results"
+    }
+  ]
+}
+{% endschema %}
