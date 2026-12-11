@@ -3339,3 +3339,10 @@ ul, ol { list-style: none; }
   color: #22c55e;
   text-align: center;
 }
+
+/* Cart drawer checkout button sizing */
+.cart-drawer-footer .btn-primary {
+  font-size: 1.15rem;
+  padding: 20px 32px;
+  min-height: 60px;
+}
