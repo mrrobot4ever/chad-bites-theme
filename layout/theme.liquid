@@ -134,7 +134,12 @@
           row += '<button onclick="removeCartItem(\''+item.key+'\');" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;padding:0 0 0 8px;font-size:1.1rem;line-height:1;" aria-label="Remove">&times;</button>';
           row += '</div>';
           row += '<div style="color:var(--color-text-muted);font-size:0.8rem;">Qty: ' + item.quantity + '</div>';
-          row += '<div style="font-weight:700;font-size:0.9rem;margin-top:4px;">$' + (item.final_line_price / 100).toFixed(2) + '</div>';
+          var priceHtml = '';
+          if (item.original_line_price > item.final_line_price) {
+            priceHtml += '<span style="color:var(--color-text-muted);text-decoration:line-through;font-weight:400;font-size:0.85rem;margin-right:6px;">$' + (item.original_line_price / 100).toFixed(2) + '</span>';
+          }
+          priceHtml += '<span style="font-weight:700;font-size:0.9rem;">$' + (item.final_line_price / 100).toFixed(2) + '</span>';
+          row += '<div style="margin-top:4px;">' + priceHtml + '</div>';
           row += '</div></div>';
           if (item.variant_id === MYSTERY_GIFT_VARIANT) {
             giftHtml += row;
