@@ -135,8 +135,12 @@
           row += '</div>';
           row += '<div style="color:var(--color-text-muted);font-size:0.8rem;">Qty: ' + item.quantity + '</div>';
           var priceHtml = '';
-          if (item.original_line_price > item.final_line_price) {
-            priceHtml += '<span style="color:var(--color-text-muted);text-decoration:line-through;font-weight:400;font-size:0.85rem;margin-right:6px;">$' + (item.original_line_price / 100).toFixed(2) + '</span>';
+          var comparePrice = (item.original_line_price > item.final_line_price) ? item.original_line_price : 0;
+          if (!comparePrice && item.variant_id === MYSTERY_GIFT_VARIANT && MYSTERY_GIFT_COMPARE_PRICE > 0) {
+            comparePrice = MYSTERY_GIFT_COMPARE_PRICE * item.quantity;
+          }
+          if (comparePrice > item.final_line_price) {
+            priceHtml += '<span style="color:var(--color-text-muted);text-decoration:line-through;font-weight:400;font-size:0.85rem;margin-right:6px;">$' + (comparePrice / 100).toFixed(2) + '</span>';
           }
           priceHtml += '<span style="font-weight:700;font-size:0.9rem;">$' + (item.final_line_price / 100).toFixed(2) + '</span>';
           row += '<div style="margin-top:4px;">' + priceHtml + '</div>';
@@ -161,6 +165,7 @@
     }
 
     var MYSTERY_GIFT_VARIANT = 53923430302007;
+    var MYSTERY_GIFT_COMPARE_PRICE = 2199; // $21.99 in cents
     var MYSTERY_GIFT_THRESHOLD = 4000; // $40.00 in cents
     var mysteryGiftBusy = false;
 
