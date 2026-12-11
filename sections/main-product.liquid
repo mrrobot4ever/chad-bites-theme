@@ -370,6 +370,13 @@
   }
   function carouselNav(dir) { carouselGo(carouselIndex + dir); }
 
+  var autoSlide = setInterval(function() { carouselNav(1); }, 2800);
+  var carouselEl = document.querySelector('.product-carousel');
+  if (carouselEl) {
+    carouselEl.addEventListener('mouseenter', function() { clearInterval(autoSlide); });
+    carouselEl.addEventListener('mouseleave', function() { autoSlide = setInterval(function() { carouselNav(1); }, 2800); });
+  }
+
   function selectOffer(el, variantId, sellingPlan) {
     document.querySelectorAll('.product-radio-card').forEach(function(c) { c.classList.remove('selected'); });
     el.classList.add('selected');
