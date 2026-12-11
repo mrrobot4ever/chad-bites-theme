@@ -17,7 +17,7 @@
       {% endif %}
     </a>
 
-    <a href="/cart" class="header-cart-btn" aria-label="Cart" {% if settings.cart_type == 'drawer' %}onclick="event.preventDefault(); document.getElementById('cart-drawer-overlay').classList.add('is-open'); document.getElementById('cart-drawer').classList.add('is-open'); document.body.style.overflow='hidden';"{% endif %}>
+    <a href="/cart" class="header-cart-btn" aria-label="Cart" {% if settings.cart_type == 'drawer' %}onclick="event.preventDefault(); document.getElementById('cart-drawer-overlay').classList.add('is-open'); document.getElementById('cart-drawer').classList.add('is-open'); document.body.style.overflow='hidden'; fetch('/cart.js').then(function(r){return r.json()}).then(function(cart){updateCartDrawer(cart)});"{% endif %}>
       <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
         <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
       </svg>
