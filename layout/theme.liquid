@@ -116,7 +116,45 @@
   </script>
 
   <script>
-    function updateCartDrawer(cart) {
+    var compareAtCache = {};
+
+    function fetchCompareAtPrices(cart, callback) {
+      var handles = [];
+      var handleMap = {};
+      cart.items.forEach(function(item) {
+        var handle = item.handle;
+        if (handle && !compareAtCache[handle] && handles.indexOf(handle) === -1) {
+          handles.push(handle);
+        }
+        if (handle) handleMap[item.variant_id] = handle;
+      });
+
+      if (handles.length === 0) {
+        callback();
+        return;
+      }
+
+      var pending = handles.length;
+      handles.forEach(function(handle) {
+        fetch('/products/' + handle + '.js')
+          .then(function(r) { return r.json(); })
+          .then(function(product) {
+            var variantMap = {};
+            product.variants.forEach(function(v) {
+              variantMap[v.id] = v.compare_at_price;
+            });
+            compareAtCache[handle] = variantMap;
+            pending--;
+            if (pending === 0) callback();
+          })
+          .catch(function() {
+            pending--;
+            if (pending === 0) callback();
+          });
+      });
+    }
+
+    function renderCartDrawer(cart) {
       var itemsEl = document.querySelector('.cart-drawer-items');
       var footerEl = document.querySelector('.cart-drawer-footer');
       if (!itemsEl || !footerEl) return;
@@ -135,12 +173,16 @@
           row += '</div>';
           row += '<div style="color:var(--color-text-muted);font-size:0.8rem;">Qty: ' + item.quantity + '</div>';
           var priceHtml = '';
-          var comparePrice = (item.original_line_price > item.final_line_price) ? item.original_line_price : 0;
-          if (!comparePrice && item.variant_id === MYSTERY_GIFT_VARIANT && MYSTERY_GIFT_COMPARE_PRICE > 0) {
-            comparePrice = MYSTERY_GIFT_COMPARE_PRICE * item.quantity;
+          var compareAt = 0;
+          var cached = compareAtCache[item.handle];
+          if (cached && cached[item.variant_id]) {
+            compareAt = cached[item.variant_id] * item.quantity;
           }
-          if (comparePrice > item.final_line_price) {
-            priceHtml += '<span style="color:var(--color-text-muted);text-decoration:line-through;font-weight:400;font-size:0.85rem;margin-right:6px;">$' + (comparePrice / 100).toFixed(2) + '</span>';
+          if (!compareAt && item.original_line_price > item.final_line_price) {
+            compareAt = item.original_line_price;
+          }
+          if (compareAt > item.final_line_price) {
+            priceHtml += '<span style="color:var(--color-text-muted);text-decoration:line-through;font-weight:400;font-size:0.85rem;margin-right:6px;">$' + (compareAt / 100).toFixed(2) + '</span>';
           }
           priceHtml += '<span style="font-weight:700;font-size:0.9rem;">$' + (item.final_line_price / 100).toFixed(2) + '</span>';
           row += '<div style="margin-top:4px;">' + priceHtml + '</div>';
@@ -164,8 +206,13 @@
       checkMysteryGift(cart);
     }
 
+    function updateCartDrawer(cart) {
+      fetchCompareAtPrices(cart, function() {
+        renderCartDrawer(cart);
+      });
+    }
+
     var MYSTERY_GIFT_VARIANT = 53923430302007;
-    var MYSTERY_GIFT_COMPARE_PRICE = 2199; // $21.99 in cents
     var MYSTERY_GIFT_THRESHOLD = 4000; // $40.00 in cents
     var mysteryGiftBusy = false;
 
