@@ -3290,3 +3290,15 @@ ul, ol { list-style: none; }
   background: linear-gradient(135deg, rgba(54, 117, 139, 0.1), rgba(42, 92, 110, 0.1));
   color: rgba(54, 117, 139, 0.3);
 }
+
+/* Checkout button caret pulse */
+.checkout-caret {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1;
+  animation: caretPulse 1.2s ease-in-out infinite;
+}
+@keyframes caretPulse {
+  0%, 100% { opacity: 1; transform: translateX(0); }
+  50% { opacity: 0.5; transform: translateX(4px); }
+}
