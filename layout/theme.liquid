@@ -199,7 +199,23 @@
       if (countEl) countEl.textContent = cart.item_count;
       var footerHtml = '';
       if (cart.item_count > 0) {
-        footerHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:0.95rem;"><span>Subtotal</span><span style="font-weight:700;">$' + (cart.total_price / 100).toFixed(2) + '</span></div>';
+        var totalCompareAt = 0;
+        var totalPrice = cart.total_price;
+        cart.items.forEach(function(item) {
+          var cmp = 0;
+          var cached = compareAtCache[item.handle];
+          if (cached && cached[item.variant_id]) {
+            cmp = cached[item.variant_id] * item.quantity;
+          }
+          if (!cmp && item.original_line_price > item.final_line_price) {
+            cmp = item.original_line_price;
+          }
+          totalCompareAt += (cmp > 0) ? cmp : item.final_line_price;
+        });
+        var totalSavings = totalPrice - totalCompareAt;
+        footerHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.9rem;color:var(--color-text-muted);"><span>Subtotal</span><span>$' + (totalCompareAt / 100).toFixed(2) + '</span></div>';
+        footerHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.9rem;color:#22c55e;font-weight:600;"><span>Total Savings</span><span>-$' + (Math.abs(totalSavings) / 100).toFixed(2) + '</span></div>';
+        footerHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:1rem;font-weight:700;"><span>Today\'s Total</span><span>$' + (totalPrice / 100).toFixed(2) + '</span></div>';
       }
       footerHtml += '<a href="/checkout" class="btn btn-primary" style="width:100%;text-align:center;">' + (cart.item_count > 0 ? 'Checkout' : 'Continue Shopping') + '</a>';
       footerEl.innerHTML = footerHtml;
