@@ -161,7 +161,7 @@
       if (cart.item_count === 0) {
         itemsEl.innerHTML = '<p style="color:var(--color-text-muted);text-align:center;padding:40px 0;">Your cart is empty</p>';
       } else {
-        var html = '';
+        var html = '<div class="cart-shipping-bar"><div class="cart-shipping-track"><div class="cart-shipping-fill"></div></div><div class="cart-shipping-text">Congratulations! You\'ve Unlocked Free Shipping</div></div>';
         var giftHtml = '';
         cart.items.forEach(function(item) {
           var row = '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.04);">';
