@@ -14,7 +14,7 @@
       "settings": {
         "meta_shipping": "Fast + Free Shipping",
         "meta_guarantee": "Better Flow or Your Money Back",
-        "desc_text": "<p>\u2705 4 Premium Ingredients</p><p>\u274c Zero Fillers + Zero BS</p><p>\u270c\ufe0f 2 Gummies Per Day</p><p>&nbsp;\ud83c\uddfa\ud83c\uddf8 Made in the USA</p>",
+        "desc_text": "<p>✅ 4 Premium Ingredients</p><p>❌ Zero Fillers + Zero BS</p><p>✌️ 2 Gummies Per Day</p><p>&nbsp;🇺🇸 Made in the USA</p>",
         "desc_image": "shopify://shop_images/wo-Chadbite_-_gummy_close_up.webp",
         "option1_title": "BUY 2 GET 1 FREE",
         "option1_subtitle": "Delivered Every 90 Days",
@@ -29,6 +29,97 @@
         "option2_supply": "30 DAY SUPPLY",
         "option2_selling_plan": "12124750135",
         "show_arrows": true
+      }
+    },
+    "real_results": {
+      "type": "real-results",
+      "blocks": {
+        "result_image_jRKeTL": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_stream_POV_toilet_ring_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_ywFiaq": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_morning_07_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_qUq9Tb": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_stream_POV_before_after_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_ygeUV8": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_morning-08-v01_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_YFNRxW": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_POV_ranch_left_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_mKihhM": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_morning_13_couple_bag_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_Hqk3Eg": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_POV_basement_center_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_kwMndh": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_morning_11_couple_bag_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_m4D7Eg": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_POV_apartment_center_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_jzw9QX": {
+          "type": "result_image",
+          "settings": {
+            "image": "shopify://shop_images/prosti_max_morning-10-v02-bathroom-wife_APPROVED.webp",
+            "alt": "Result"
+          }
+        }
+      },
+      "block_order": [
+        "result_image_jRKeTL",
+        "result_image_ywFiaq",
+        "result_image_qUq9Tb",
+        "result_image_ygeUV8",
+        "result_image_YFNRxW",
+        "result_image_mKihhM",
+        "result_image_Hqk3Eg",
+        "result_image_kwMndh",
+        "result_image_m4D7Eg",
+        "result_image_jzw9QX"
+      ],
+      "settings": {
+        "heading": "Real Guys, Real Results",
+        "subtext": "Thousands of guys just like you have improved their flow quickly, easilly, and naturally with Chad Bites."
       }
     },
     "ingredients_6wc636": {
@@ -196,7 +287,7 @@
         "heading_line2": "A GROWING PROBLEM",
         "chart_image": "shopify://shop_images/exec-40587f0b-374e-4f54-be69-ec9d0c412a6f.png",
         "chart_alt": "Urine flow improvement with Prosti Max",
-        "paragraph_1": "<p><strong>By age 50, over half of all men</strong> experience symptoms of an enlarged prostate \u2014 weak stream, frequent urgency, and nighttime bathroom trips that destroy sleep quality.</p>",
+        "paragraph_1": "<p><strong>By age 50, over half of all men</strong> experience symptoms of an enlarged prostate — weak stream, frequent urgency, and nighttime bathroom trips that destroy sleep quality.</p>",
         "paragraph_2": "<p>The impact? Poor flow isn't just an inconvenience. It disrupts sleep, drains energy, causes anxiety, and signals underlying prostate inflammation that worsens with age if left unchecked.</p>",
         "paragraph_3": "<p><strong>The good news:</strong> Prosti Max combines Saw Palmetto, Astaxanthin, Theaflavins, and Lycopene to support healthy prostate size, reduce inflammation, and restore the strong, comfortable flow you had in your younger years.</p>"
       }
@@ -229,7 +320,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Can I take this with other supplements?",
-            "answer": "Prosti Max is designed to work synergistically with other supplements \u2014 it pairs especially well with Chad Bites for a complete men's health stack. However, if you're taking prostate medications or blood thinners, consult your doctor first."
+            "answer": "Prosti Max is designed to work synergistically with other supplements — it pairs especially well with Chad Bites for a complete men's health stack. However, if you're taking prostate medications or blood thinners, consult your doctor first."
           }
         },
         "faq_q5": {
@@ -319,21 +410,12 @@
       "settings": {
         "heading_line1": "ZERO RISK.",
         "heading_line2": "ALL REWARD.",
-        "body_text": "Try Prosti Max for 90 days. If you don't notice fewer nighttime trips, stronger flow, and real prostate comfort\u2014we refund your last order. No questions asked. No hoops to jump through.",
+        "body_text": "Try Prosti Max for 90 days. If you don't notice fewer nighttime trips, stronger flow, and real prostate comfort—we refund your last order. No questions asked. No hoops to jump through.",
         "cta_text": "GET 1 BOTTLE FREE",
         "cta_url": "",
         "badge_top_text": "90 DAY",
         "badge_bottom_text": "BETTER FLOW GUARANTEE"
       }
-    },
-    "real_results": {
-      "type": "real-results",
-      "settings": {
-        "heading": "Real Guys, Real Results",
-        "subtext": "Thousands of guys just like you have improved their prostate health quickly, easily, and naturally with Prosti Max."
-      },
-      "blocks": {},
-      "block_order": []
     }
   },
   "order": [
