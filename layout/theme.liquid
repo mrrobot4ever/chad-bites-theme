@@ -124,19 +124,25 @@
         itemsEl.innerHTML = '<p style="color:var(--color-text-muted);text-align:center;padding:40px 0;">Your cart is empty</p>';
       } else {
         var html = '';
+        var giftHtml = '';
         cart.items.forEach(function(item) {
-          html += '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.04);">';
-          if (item.image) html += '<img src="' + item.image.replace(/(\.\w+)$/, '_80x80$1') + '" alt="' + (item.variant_title || item.product_title) + '" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">';
-          html += '<div style="flex:1;">';
-          html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;">';
-          html += '<div style="font-weight:600;font-size:0.9rem;">' + (item.variant_title || item.product_title) + '</div>';
-          html += '<button onclick="removeCartItem(\''+item.key+'\');" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;padding:0 0 0 8px;font-size:1.1rem;line-height:1;" aria-label="Remove">&times;</button>';
-          html += '</div>';
-          html += '<div style="color:var(--color-text-muted);font-size:0.8rem;">Qty: ' + item.quantity + '</div>';
-          html += '<div style="font-weight:700;font-size:0.9rem;margin-top:4px;">$' + (item.final_line_price / 100).toFixed(2) + '</div>';
-          html += '</div></div>';
+          var row = '<div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.04);">';
+          if (item.image) row += '<img src="' + item.image.replace(/(\.\w+)$/, '_80x80$1') + '" alt="' + (item.variant_title || item.product_title) + '" style="width:60px;height:60px;object-fit:cover;border-radius:8px;">';
+          row += '<div style="flex:1;">';
+          row += '<div style="display:flex;justify-content:space-between;align-items:flex-start;">';
+          row += '<div style="font-weight:600;font-size:0.9rem;">' + (item.variant_title || item.product_title) + '</div>';
+          row += '<button onclick="removeCartItem(\''+item.key+'\');" style="background:none;border:none;color:var(--color-text-muted);cursor:pointer;padding:0 0 0 8px;font-size:1.1rem;line-height:1;" aria-label="Remove">&times;</button>';
+          row += '</div>';
+          row += '<div style="color:var(--color-text-muted);font-size:0.8rem;">Qty: ' + item.quantity + '</div>';
+          row += '<div style="font-weight:700;font-size:0.9rem;margin-top:4px;">$' + (item.final_line_price / 100).toFixed(2) + '</div>';
+          row += '</div></div>';
+          if (item.variant_id === MYSTERY_GIFT_VARIANT) {
+            giftHtml += row;
+          } else {
+            html += row;
+          }
         });
-        itemsEl.innerHTML = html;
+        itemsEl.innerHTML = html + giftHtml;
       }
       var countEl = document.getElementById('cart-count');
       if (countEl) countEl.textContent = cart.item_count;
