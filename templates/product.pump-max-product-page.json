@@ -365,10 +365,20 @@
         "badge_top_text": "90 DAY",
         "badge_bottom_text": "BETTER PUMPS GUARANTEE"
       }
+    },
+    "real_results": {
+      "type": "real-results",
+      "settings": {
+        "heading": "Real Guys, Real Results",
+        "subtext": "Thousands of guys just like you have boosted their performance quickly, easily, and naturally with Pump Max."
+      },
+      "blocks": {},
+      "block_order": []
     }
   },
   "order": [
     "main-product",
+    "real_results",
     "ingredients_6wc636",
     "howitworks_YqaKGM",
     "solution_hTgnNB",
