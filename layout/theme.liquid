@@ -207,7 +207,7 @@
         var timerMins = Math.floor(remaining / 60);
         var timerSecs = remaining % 60;
         if (remaining > 0) {
-          footerHtml += '<div class="cart-urgency"><span style="color:#ef4444;font-weight:700;">Don\'t wait!</span> Products in your cart are selling fast. <span class="cart-urgency-timer" id="cart-urgency-timer">' + timerMins + ':' + (timerSecs < 10 ? '0' : '') + timerSecs + '</span></div>';
+          footerHtml += '<div class="cart-urgency">Products in your cart are selling fast. <span class="cart-urgency-timer" id="cart-urgency-timer">' + timerMins + ':' + (timerSecs < 10 ? '0' : '') + timerSecs + '</span></div>';
         } else {
           footerHtml += '<div class="cart-urgency cart-urgency--expired">Cart timer expired. You can still order, but availability may change.</div>';
         }
