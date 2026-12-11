@@ -146,6 +146,55 @@
       }
       footerHtml += '<a href="/checkout" class="btn btn-primary" style="width:100%;text-align:center;">' + (cart.item_count > 0 ? 'Checkout' : 'Continue Shopping') + '</a>';
       footerEl.innerHTML = footerHtml;
+      checkMysteryGift(cart);
+    }
+
+    var MYSTERY_GIFT_VARIANT = 53923414835511;
+    var MYSTERY_GIFT_THRESHOLD = 4000; // $40.00 in cents
+    var mysteryGiftBusy = false;
+
+    function checkMysteryGift(cart) {
+      if (mysteryGiftBusy) return;
+      var giftItem = null;
+      var subtotalWithoutGift = 0;
+      cart.items.forEach(function(item) {
+        if (item.variant_id === MYSTERY_GIFT_VARIANT) {
+          giftItem = item;
+        } else {
+          subtotalWithoutGift += item.final_line_price;
+        }
+      });
+
+      if (subtotalWithoutGift >= MYSTERY_GIFT_THRESHOLD && !giftItem) {
+        mysteryGiftBusy = true;
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: MYSTERY_GIFT_VARIANT, quantity: 1 })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function() {
+          return fetch('/cart.js').then(function(r) { return r.json(); });
+        })
+        .then(function(updatedCart) {
+          mysteryGiftBusy = false;
+          updateCartDrawer(updatedCart);
+        })
+        .catch(function() { mysteryGiftBusy = false; });
+      } else if (subtotalWithoutGift < MYSTERY_GIFT_THRESHOLD && giftItem) {
+        mysteryGiftBusy = true;
+        fetch('/cart/change.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: giftItem.key, quantity: 0 })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(updatedCart) {
+          mysteryGiftBusy = false;
+          updateCartDrawer(updatedCart);
+        })
+        .catch(function() { mysteryGiftBusy = false; });
+      }
     }
     function removeCartItem(key) {
       fetch('/cart/change.js', {
