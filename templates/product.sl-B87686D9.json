@@ -14,18 +14,18 @@
       "settings": {
         "meta_shipping": "Fast + Free Shipping",
         "meta_guarantee": "More Pump or Your Money Back",
-        "desc_text": "<p>✅ 8 Powerful Ingredients<\/p><p>❌ Zero Fillers + Zero BS<\/p><p>✌️ 2 Gummies Per Day<\/p><p>&nbsp;🇺🇸 Made in the USA<\/p>",
-        "desc_image": "shopify:\/\/shop_images\/wo-Chadbite_-_gummy_close_up.webp",
+        "desc_text": "<p>✅ 8 Powerful Ingredients</p><p>❌ Zero Fillers + Zero BS</p><p>✌️ 2 Gummies Per Day</p><p>&nbsp;🇺🇸 Made in the USA</p>",
+        "desc_image": "shopify://shop_images/wo-Chadbite_-_gummy_close_up.webp",
         "option1_title": "BUY 2 GET 1 FREE",
         "option1_subtitle": "Delivered Every 90 Days",
         "option1_variant_id": "53389330579767",
-        "option1_price_tag": "$0.97 \/ Day",
+        "option1_price_tag": "$0.97 / Day",
         "option1_supply": "90 DAY SUPPLY",
         "option1_selling_plan": "12120949047",
         "option2_title": "BUY 1 BOTTLE",
         "option2_subtitle": "Delivered Every 30 Days",
         "option2_variant_id": "53389330546999",
-        "option2_price_tag": "$1.46 \/ Day",
+        "option2_price_tag": "$1.46 / Day",
         "option2_supply": "30 DAY SUPPLY",
         "option2_selling_plan": "12124750135",
         "show_arrows": true
@@ -37,63 +37,63 @@
         "result_image_XUzPDV": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pump_max_thigh_outdoor_APPROVED.webp",
+            "image": "shopify://shop_images/pump_max_thigh_outdoor_APPROVED.webp",
             "alt": "Result"
           }
         },
         "result_image_wPpdTK": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pump_max_forearm_country_bright_POV_APPROVED.webp",
+            "image": "shopify://shop_images/pump_max_forearm_country_bright_POV_APPROVED.webp",
             "alt": "Result"
           }
         },
         "result_image_BCBtQQ": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pump_max_arm_pump_before_after_APPROVED.webp",
+            "image": "shopify://shop_images/pump_max_arm_pump_before_after_APPROVED.webp",
             "alt": "Result"
           }
         },
         "result_image_Def7Ck": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pumpmax_ba_hispanic_50s_ranchhand_arm_closeup.webp",
+            "image": "shopify://shop_images/pumpmax_ba_hispanic_50s_ranchhand_arm_closeup.webp",
             "alt": "Result"
           }
         },
         "result_image_k6Jwtw": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pumpmax_ba_white_50s_tatted_lineman_garage.webp",
+            "image": "shopify://shop_images/pumpmax_ba_white_50s_tatted_lineman_garage.webp",
             "alt": "Result"
           }
         },
         "result_image_y36iNb": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pump_max_forearm_court_APPROVED.webp",
+            "image": "shopify://shop_images/pump_max_forearm_court_APPROVED.webp",
             "alt": "Result"
           }
         },
         "result_image_W74CME": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pumpmax_ba_black_50s_equipment_operator_barn.webp",
+            "image": "shopify://shop_images/pumpmax_ba_black_50s_equipment_operator_barn.webp",
             "alt": "Result"
           }
         },
         "result_image_T3fCwr": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pump_max_forearm_workshop_POV_APPROVED.webp",
+            "image": "shopify://shop_images/pump_max_forearm_workshop_POV_APPROVED.webp",
             "alt": "Result"
           }
         },
         "result_image_7U4r8K": {
           "type": "result_image",
           "settings": {
-            "image": "shopify:\/\/shop_images\/pumpmax_ba_native_50s_framer_longhair_gassed.webp",
+            "image": "shopify://shop_images/pumpmax_ba_native_50s_framer_longhair_gassed.webp",
             "alt": "Result"
           }
         }
@@ -109,6 +109,7 @@
         "result_image_T3fCwr",
         "result_image_7U4r8K"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Real Guys, Real Results",
         "subtext": "Thousands of guys just like you have boosted their blood flow quickly, easily, and naturally with Chad Bites."
@@ -239,7 +240,7 @@
             "bullet_1": "All 8 ingredients working in sync for maximum blood flow *",
             "bullet_2": "Zinc and B12 keep your engine running at full capacity *",
             "bullet_3": "Panax Ginseng delivers relentless stamina and drive *",
-            "bullet_4": "Peak performance is your new baseline — 24 \/ 7 *"
+            "bullet_4": "Peak performance is your new baseline — 24 / 7 *"
           }
         }
       },
@@ -306,7 +307,7 @@
       "settings": {
         "heading": "MAXIMUM BLOOD FLOW. MAXIMUM PERFORMANCE.",
         "subtext": "You're just 2 taps away from completely changing your life",
-        "product_image": "shopify:\/\/shop_images\/Crimson_Chad_Bites_Pouch_Icons_Removed.png",
+        "product_image": "shopify://shop_images/Crimson_Chad_Bites_Pouch_Icons_Removed.png",
         "cta_text": "GET 1 BOTTLE FREE",
         "cta_url": ""
       }
@@ -317,11 +318,11 @@
       "settings": {
         "heading_line1": "THE DECLINE OF Nitric Oxide:",
         "heading_line2": "A SILENT CRISIS",
-        "chart_image": "shopify:\/\/shop_images\/exec-0382c2f5-814f-433f-beb1-4e9f928405c1.png",
+        "chart_image": "shopify://shop_images/exec-0382c2f5-814f-433f-beb1-4e9f928405c1.png",
         "chart_alt": "Nitric oxide levels with Pump Max",
-        "paragraph_1": "<p><strong>Nitric oxide production<\/strong> drops by nearly 75% between the ages of 20 and 70. Stress, poor diet, lack of exercise, and aging gut bacteria all accelerate the decline.<\/p>",
-        "paragraph_2": "<p>The impact? Low nitric oxide means restricted blood flow — weaker pumps, less endurance, poor circulation, and declining performance and stamina.<\/p>",
-        "paragraph_3": "<p><strong>The good news:<\/strong> Pump Max delivers L-Citrulline, L-Arginine, and French Maritime Bark to restore nitric oxide production and open the floodgates to peak blood flow.<\/p>"
+        "paragraph_1": "<p><strong>Nitric oxide production</strong> drops by nearly 75% between the ages of 20 and 70. Stress, poor diet, lack of exercise, and aging gut bacteria all accelerate the decline.</p>",
+        "paragraph_2": "<p>The impact? Low nitric oxide means restricted blood flow — weaker pumps, less endurance, poor circulation, and declining performance and stamina.</p>",
+        "paragraph_3": "<p><strong>The good news:</strong> Pump Max delivers L-Citrulline, L-Arginine, and French Maritime Bark to restore nitric oxide production and open the floodgates to peak blood flow.</p>"
       }
     },
     "faq_XBMnmz": {
@@ -419,7 +420,7 @@
       "type": "apps",
       "blocks": {
         "stamped_reviews_main_widget_HRhTBN": {
-          "type": "shopify:\/\/apps\/stamped-reviews\/blocks\/main-widget\/a103faaf-2125-4b0e-89fa-de5149736723",
+          "type": "shopify://apps/stamped-reviews/blocks/main-widget/a103faaf-2125-4b0e-89fa-de5149736723",
           "settings": {
             "animation": true,
             "tags_exclude": "",
