@@ -13,7 +13,6 @@
   "sections": {
     "header": {
       "type": "header",
-      
       "settings": {
         "logo_text_1": "chad",
         "logo_text_2": "bites",
@@ -22,19 +21,19 @@
         "prod1_name": "Test Max Gummies",
         "prod1_sub": "Testosterone Support",
         "prod1_url": "shopify://products/testosterone-gummies",
-        "prod1_image": "shopify://shop_images/exec-b4124788-6d8f-41da-8e4f-a5e81dbbc10f.png",
+        "prod1_image": "shopify://shop_images/test-max-glow.webp",
         "prod2_name": "Pump Max Gummies",
         "prod2_sub": "Blood Flow & Performance",
         "prod2_url": "shopify://products/nitric-oxide-gummies",
-        "prod2_image": "shopify://shop_images/exec-81800017-4d29-43c5-88fb-234b118c71aa.png",
+        "prod2_image": "shopify://shop_images/pump-max-glow.webp",
         "prod3_name": "Prosti Max Gummies",
         "prod3_sub": "Prostate Health",
         "prod3_url": "shopify://products/prostate-gummies",
-        "prod3_image": "shopify://shop_images/exec-61d6d19c-5e8f-49be-967b-8e476c45caf7.png",
+        "prod3_image": "shopify://shop_images/prosti-max-glow.webp",
         "prod4_name": "Creatine Max Gummies",
         "prod4_sub": "Hyper-Absorbable Creatine",
         "prod4_url": "shopify://products/creatine-gummies",
-        "prod4_image": "shopify://shop_images/exec-720258cd-ed3c-40bc-bc06-ff737ae172b3.png",
+        "prod4_image": "shopify://shop_images/creatine-max-glow.webp",
         "link1_text": "💛 Our Story",
         "link1_url": "shopify://pages/our-story-chad-bites",
         "link4_text": "⚙️ Manage Subscription",
