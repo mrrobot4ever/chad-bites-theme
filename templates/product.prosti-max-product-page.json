@@ -48,6 +48,18 @@
             "alt": "Result"
           }
         },
+        "result_image_RpWxeG": {
+          "type": "result_image",
+          "settings": {
+            "alt": "Result"
+          }
+        },
+        "result_image_kzdUbB": {
+          "type": "result_image",
+          "settings": {
+            "alt": "Result"
+          }
+        },
         "result_image_qUq9Tb": {
           "type": "result_image",
           "settings": {
@@ -108,6 +120,8 @@
       "block_order": [
         "result_image_jRKeTL",
         "result_image_ywFiaq",
+        "result_image_RpWxeG",
+        "result_image_kzdUbB",
         "result_image_qUq9Tb",
         "result_image_ygeUV8",
         "result_image_YFNRxW",
