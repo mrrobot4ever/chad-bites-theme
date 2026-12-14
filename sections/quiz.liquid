@@ -275,14 +275,17 @@
   .quiz-section {
     background: #0a0b14;
     min-height: 100vh;
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
     padding: 0 0 60px;
     font-family: 'Inter', sans-serif;
     color: #fff;
     position: relative;
   }
   .quiz-progress-bar {
-    position: fixed;
-    top: 64px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
     left: 0;
     width: 100%;
     height: 4px;
@@ -387,7 +390,7 @@
   .quiz-option {
     width: 100%;
     padding: 16px 20px;
-    background: rgba(255,255,255,0.06);
+    background: rgba(20, 21, 35, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255,255,255,0.08);
@@ -398,6 +401,10 @@
     cursor: pointer;
     text-align: left;
     transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+  .quiz-option {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .quiz-option:hover {
     border-color: rgba(77,124,254,0.3);
@@ -428,6 +435,10 @@
     text-align: center;
     transition: opacity 0.2s ease, transform 0.2s ease;
     margin-top: 12px;
+  }
+  .quiz-btn--cta {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   .quiz-btn--cta:hover {
     opacity: 0.9;
@@ -512,11 +523,14 @@
     font-size: 15px;
     color: rgba(255,255,255,0.7);
     opacity: 0;
+    -webkit-transform: translateY(10px);
     transform: translateY(10px);
+    -webkit-transition: opacity 0.4s ease, -webkit-transform 0.4s ease;
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
   .quiz-check-item--visible {
     opacity: 1;
+    -webkit-transform: translateY(0);
     transform: translateY(0);
   }
   .quiz-check-icon {
@@ -592,7 +606,7 @@
     margin-bottom: 28px;
   }
   .quiz-stat-card {
-    background: rgba(255,255,255,0.06);
+    background: rgba(20, 21, 35, 0.92);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255,255,255,0.08);
@@ -692,6 +706,11 @@
 
 <script>
   (function() {
+  try {
+    // NodeList.forEach polyfill for older webviews
+    if (typeof NodeList !== 'undefined' && NodeList.prototype && !NodeList.prototype.forEach) {
+      NodeList.prototype.forEach = Array.prototype.forEach;
+    }
     var quizScores = {};
     var currentStep = 1;
     var totalSteps = 18;
@@ -766,7 +785,9 @@
         
         setTimeout(function() {
           var url = document.getElementById('quiz-section').getAttribute('data-redirect-url');
-          if (url && url !== '#' && url !== '') { window.location.href = url; }
+          if (url && url !== '#' && url !== '') {
+            try { window.location.href = url; } catch(e) { window.location.replace(url); }
+          }
         }, (items18.length + 2) * 1000);
       }
       // Step 15: compute results
@@ -774,7 +795,7 @@
       // Step 16: render chart
       if (step === 16) { renderChart(); }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e) { window.scrollTo(0, 0); }
     }
 
     function runAnalysisAnimation() {
@@ -1019,6 +1040,7 @@
       document.getElementById('quizChartWrap').innerHTML = '';
       document.getElementById('quizChartWrap').appendChild(svg);
     }
+  } catch(err) { if (typeof console !== 'undefined' && console.error) console.error('Quiz error:', err); }
   })();
 </script>
 
