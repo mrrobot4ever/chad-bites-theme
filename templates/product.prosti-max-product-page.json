@@ -15,7 +15,7 @@
         "meta_shipping": "Fast + Free Shipping",
         "meta_guarantee": "Better Flow or Your Money Back",
         "desc_text": "<p>✅ 4 Premium Ingredients</p><p>❌ Zero Fillers + Zero BS</p><p>✌️ 2 Gummies Per Day</p><p>&nbsp;🇺🇸 Made in the USA</p>",
-        "desc_image": "shopify://shop_images/wo-Chadbite_-_gummy_close_up.webp",
+        "desc_image": "shopify://shop_images/prosti_max_gummy.webp",
         "option1_title": "BUY 2 GET 1 FREE",
         "option1_subtitle": "Delivered Every 90 Days",
         "option1_variant_id": "53389354107191",
@@ -45,6 +45,18 @@
           "type": "result_image",
           "settings": {
             "image": "shopify://shop_images/prosti_max_morning_07_APPROVED.webp",
+            "alt": "Result"
+          }
+        },
+        "result_image_RpWxeG": {
+          "type": "result_image",
+          "settings": {
+            "alt": "Result"
+          }
+        },
+        "result_image_kzdUbB": {
+          "type": "result_image",
+          "settings": {
             "alt": "Result"
           }
         },
@@ -108,6 +120,8 @@
       "block_order": [
         "result_image_jRKeTL",
         "result_image_ywFiaq",
+        "result_image_RpWxeG",
+        "result_image_kzdUbB",
         "result_image_qUq9Tb",
         "result_image_ygeUV8",
         "result_image_YFNRxW",
@@ -274,7 +288,7 @@
       "settings": {
         "heading": "PROSTATE HEALTH MADE SIMPLE.",
         "subtext": "4 Clinically Backed Ingredients That Shield Your Prostate and Restore Normal Flow *",
-        "product_image": "shopify://shop_images/exec-c55a1e64-1cbb-448c-91a3-c22f8a946d27.png",
+        "product_image": "shopify://shop_images/prosti_max_hand_holding_pouch.webp",
         "cta_text": "GET 1 BOTTLE FREE",
         "cta_url": ""
       }
