@@ -1,3 +1,15 @@
+{% if section.settings.show_klaviyo_popup and section.settings.klaviyo_form_id != blank %}
+<script>
+  (function() {
+    var delay = {{ section.settings.klaviyo_popup_delay | default: 0 }} * 1000;
+    var formId = '{{ section.settings.klaviyo_form_id }}';
+    setTimeout(function() {
+      window._klOnsite = window._klOnsite || [];
+      window._klOnsite.push(['openForm', formId]);
+    }, delay);
+  })();
+</script>
+{% endif %}
 <section class="product-section section-padding" data-section-id="{{ section.id }}">
   <div class="container">
     {% assign current_variant = product.selected_or_first_available_variant %}
@@ -411,6 +423,28 @@ sId: '362781' }); }</script>
     },
 
     
+    {
+      "type": "header",
+      "content": "Klaviyo Popup"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_klaviyo_popup",
+      "label": "Show Klaviyo popup",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_form_id",
+      "label": "Klaviyo form ID",
+      "default": "WaGiht"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_popup_delay",
+      "label": "Popup delay (seconds)",
+      "default": "0"
+    },
     {
       "type": "header",
       "content": "Description Box"
