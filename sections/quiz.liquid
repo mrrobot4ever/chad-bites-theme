@@ -1,3 +1,16 @@
+{% if section.settings.hide_header_footer %}
+<style>
+  .site-header,
+  .footer-section,
+  .footer-section-wrapper,
+  #shopify-section-header,
+  #shopify-section-footer,
+  [id^="shopify-section-header"],
+  [id^="shopify-section-footer"] {
+    display: none !important;
+  }
+</style>
+{% endif %}
 <section class="quiz-section" id="quiz-section" data-redirect-url="{{ section.settings.final_redirect_url | default: "#" }}">
   <div class="quiz-progress-bar">
     <div class="quiz-progress-fill" id="quizProgressFill"></div>
@@ -1044,6 +1057,13 @@
   "name": "Quiz",
   "tag": "section",
   "settings": [
+    {
+      "type": "header",
+      "id": "hide_header_footer",
+      "type": "checkbox",
+      "label": "Hide header and footer on this page",
+      "default": true
+    },
     {
       "type": "header",
       "content": "Step 1 — Intro"

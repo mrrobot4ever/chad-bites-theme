@@ -3390,12 +3390,3 @@ ul, ol { list-style: none; }
   color: var(--color-text-muted);
   font-size: 0.78rem;
 }
-
-/* Hide header and footer on quiz page */
-.template-page-quiz .site-header,
-.template-page-quiz .footer-section,
-.template-page-quiz .footer-section-wrapper,
-.template-page-quiz #shopify-section-header,
-.template-page-quiz #shopify-section-footer {
-  display: none !important;
-}
