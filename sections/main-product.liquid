@@ -90,6 +90,7 @@
               <div class="radio-price-tag radio-price-tag--silver"><span class="price-tag-main">{{ section.settings.option2_price_tag | default: "$1.46 / Day" }}</span><span class="price-tag-supply">{{ section.settings.option2_supply | default: "30 DAY SUPPLY" }}</span></div>
             </label>
           </div>
+          {% endif %}
 
         <div class="product-app-blocks">
           {% for block in section.blocks %}
