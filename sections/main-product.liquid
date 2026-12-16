@@ -105,7 +105,7 @@
                   class="btn btn-primary btn-lg add-to-cart-btn"
                   {% unless current_variant.available %}disabled{% endunless %}>
             {% if current_variant.available %}
-              {{ 'products.product.add_to_cart' | t }}
+              {{ section.settings.add_to_cart_text | default: 'ADD TO CART' }}
             {% else %}
               {{ 'products.product.sold_out' | t }}
             {% endif %}
@@ -124,7 +124,9 @@
           </div>
         </div>
 
+        {% unless section.settings.hide_product_title %}
         <h1 class="product-title" style="margin-top:24px;">{{ product.title }}</h1>
+        {% endunless %}
 
         {% assign desc_content = section.settings.desc_text | default: product.description %}
         {% if desc_content != blank %}
@@ -177,7 +179,7 @@
             var addBtn = section.querySelector('.add-to-cart-btn');
             if (product.variants[i].available) {
               addBtn.disabled = false;
-              addBtn.textContent = '{{ "products.product.add_to_cart" | t }}';
+              addBtn.textContent = '{{ section.settings.add_to_cart_text | default: "ADD TO CART" }}';
             } else {
               addBtn.disabled = true;
               addBtn.textContent = '{{ "products.product.sold_out" | t }}';
@@ -476,6 +478,22 @@ sId: '362781' }); }</script>
     },
 
     
+    {
+      "type": "header",
+      "content": "Layout Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_product_title",
+      "label": "Hide product title",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to cart button text",
+      "default": "ADD TO CART"
+    },
     {
       "type": "header",
       "content": "Value Proposition (replaces radio cards)"
