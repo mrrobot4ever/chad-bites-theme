@@ -1,0 +1,77 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "quiz": {
+      "type": "quiz",
+      "settings": {
+        "hide_header_footer": true,
+        "step1_heading": "WARNING LADIES: REAL MAN LOADING...",
+        "step1_body": "Pro Athletes Have Been Using This Stack for Years Because They Can't Touch TRT. Now It's in a Blackberry Gummy",
+        "step1_image": "shopify:\/\/shop_images\/creatine_ba_white_50s_cowboy_pool.webp",
+        "step1_button": "Get 1 Bag Free",
+        "skip_quiz_text": "No Thanks, I'll Pay Full Price",
+        "skip_quiz_url": "shopify:\/\/products\/testosterone-gummies",
+        "step2_question": "How old are you?",
+        "step2_subtext": "This 60 second free quiz analyzes your exact symptoms, lifestyle, and risk factor in order to see if Chad Bites will work for you.",
+        "step2_answers": "50+ Years Old|40-49 Years Old|30-39 Years Old|18-29 Years Old",
+        "step3_question": "What's your biggest concern right now?",
+        "step3_answers": "Energy levels|Muscle mass and strength|Sex drive and performance|Mental focus and clarity|Weight loss",
+        "step4_question": "Do you feel tired, cranky, or foggy?",
+        "step4_answers": "Yes|No",
+        "step5_question": "HOW'S YOUR ENERGY AT 2PM?",
+        "step5_answers": "Drained - I need caffeine or a nap|Lower - afternoon slump hits hard|Slightly tired - still functional but slower|Same energy - no afternoon crash",
+        "step6_question": "HOW LONG HAS THIS BEEN GOING ON?",
+        "step6_answers": "Over a year ago|In the past year|In the past few months|Not sure",
+        "step7_question": "WHAT RESULTS DO YOU WANT?",
+        "step7_answers": "Higher energy that lasts all day|Increased muscle mass and strength|Better sex drive and performance|Improved mental clarity and focus|All of the above",
+        "step8_heading": "CONGRATULATIONS!",
+        "step8_body": "You are in the right place.  Over 29,576 men have reclaimed their T, drive, and physique thanks to our new scientific, natural T-revival system used by pro athletes and now made available to you.",
+        "step8_image": "shopify:\/\/shop_images\/Outdoor_gym_Test_Max_Gummies_pouch.webp",
+        "step8_button": "Continue",
+        "step9_question": "WHAT IS YOUR BODY TYPE?",
+        "step9_answers": "Lean and muscular|Average build|Soft with some muscle|Overweight \/ out of shape",
+        "step10_question": "HOW MANY HOURS OF SLEEP DO YOU GET?",
+        "step10_answers": "Less than 5 hours|5–6 hours|7–8 hours|More than 8 hours",
+        "step11_heading": "ANALYZING YOUR ANSWERS…",
+        "step11_subtext": "Based on your responses, we're building a comprehensive assessment of your hormonal health and identifying the key factors affecting your energy and vitality.",
+        "step11_label": "ANALYZING",
+        "step12_question": "ANY FAMILY HISTORY OF DIABETES?",
+        "step12_info_heading": "WHY WE ASK",
+        "step12_info_text": "These conditions share similar root causes with low testosterone — insulin resistance, inflammation, and metabolic dysfunction. Family patterns help us identify your risk factors.",
+        "step12_answers": "Yes|No|Not sure",
+        "step13_question": "DO YOU EAT PROCESSED FOODS?",
+        "step13_info_heading": "WHY WE ASK",
+        "step13_info_text": "Processed foods contain chemicals and additives that disrupt hormone production. Ultra-processed foods are linked to lower testosterone levels in multiple studies.",
+        "step13_answers": "Most of my meals are processed foods|Several times a week|Occasionally - mostly whole foods|Rarely - I avoid processed foods",
+        "step14_heading": "BUILDING YOUR PROFILE…",
+        "step14_subtext": "Hold tight while we map your answers against the Chad Bites Alpha-Male-revival framework.",
+        "step14_checklist": "Analyzing your symptoms|Cross-referencing your lifestyle|Calibrating your protocol|Personalizing your result",
+        "step14_final": "YOUR PROTOCOL SUMMARY IS ALMOST READY",
+        "step15_heading": "Your Assessment:",
+        "step15_button": "SHOW ME WHAT'S POSSIBLE",
+        "step16_heading": "CONGRATULATIONS! CHAD BITES WILL WORK FOR YOU!",
+        "step16_subtext_prefix": "Based on your answers, we expect you to visibly increase energy, strength and male performance by",
+        "step16_button": "GET MY PROTOCOL",
+        "step17_heading": "✅ MORNING WOOD BACK",
+        "step17_body": "92.5% of Men who took this quiz and answered the same as you got results with Chad Bites.  Based on your answers, we can extend a money-back guarantee you'll achieve noticeable results with a 90-day supply of Chad Bites. If not, you'll receive a full refund, no questions asked.",
+        "step17_image": "shopify:\/\/shop_images\/testmax_ba_white_50s_retired_cop_fishing.webp",
+        "step17_button": "GET 1 BAG FREE",
+        "chart_status_label": "STATUS",
+        "chart_projected_label": "PROJECTED LIFT",
+        "chart_eta_label": "ETA",
+        "final_redirect_url": "https:\/\/chadbites.com\/products\/chad-bites-fadogia-gummies"
+      }
+    }
+  },
+  "order": [
+    "quiz"
+  ]
+}
