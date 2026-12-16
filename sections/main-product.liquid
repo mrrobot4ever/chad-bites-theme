@@ -64,6 +64,12 @@
           <input type="hidden" name="selling_plan" id="selectedSellingPlan" value="{{ section.settings.option1_selling_plan }}">
           <input type="hidden" name="quantity" value="1">
 
+          {% if section.settings.hide_radio_cards %}
+          <div class="product-value-prop">
+            <h3 class="product-value-prop-heading">{{ section.settings.value_prop_heading | default: "Wake Up Ready Again" }}</h3>
+            <p class="product-value-prop-text">{{ section.settings.value_prop_text | default: "2 gummies with your morning coffee support the blood flow and testosterone that fade after 50, so you're ready when the moment comes, without planning around a pill." }}</p>
+          </div>
+          {% else %}
           <div class="product-radio-cards">
             <label class="product-radio-card selected" onclick="selectOffer(this, '{{ section.settings.option1_variant_id }}', '{{ section.settings.option1_selling_plan }}')">
               <input type="radio" name="offer_select" value="1" checked style="display:none;">
@@ -257,6 +263,29 @@
   
 
   /* Radio offer cards */
+  .product-value-prop {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .product-value-prop-heading {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    margin: 0 0 10px;
+  }
+  .product-value-prop-text {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
   .product-radio-cards {
     display: flex;
     flex-direction: column;
@@ -264,7 +293,30 @@
     margin-bottom: 10px;
   }
   @media (min-width: 768px) {
-    .product-radio-cards { margin-bottom: 20px; }
+    .product-value-prop {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .product-value-prop-heading {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    margin: 0 0 10px;
+  }
+  .product-value-prop-text {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .product-radio-cards { margin-bottom: 20px; }
   }
   .product-radio-card {
     display: flex;
@@ -423,6 +475,28 @@ sId: '362781' }); }</script>
     },
 
     
+    {
+      "type": "header",
+      "content": "Value Proposition (replaces radio cards)"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_radio_cards",
+      "label": "Hide radio cards and show value proposition",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "value_prop_heading",
+      "label": "Value proposition heading",
+      "default": "Wake Up Ready Again"
+    },
+    {
+      "type": "textarea",
+      "id": "value_prop_text",
+      "label": "Value proposition text",
+      "default": "2 gummies with your morning coffee support the blood flow and testosterone that fade after 50, so you're ready when the moment comes, without planning around a pill."
+    },
     {
       "type": "header",
       "content": "Klaviyo Popup"
