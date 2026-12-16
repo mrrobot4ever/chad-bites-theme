@@ -21,13 +21,15 @@
       "settings": {
         "meta_shipping": "Fast + Free Shipping",
         "meta_guarantee": "90-Day Money-Back Guarantee",
+        "hide_product_title": true,
+        "add_to_cart_text": "GET 1 BAG FREE",
         "hide_radio_cards": true,
         "value_prop_heading": "Wake Up Ready",
-        "value_prop_text": "\u2705 Morning Wood Back \u2705 Higher Sex Drive \n\u2705 Stronger Erections \n\u274c No Prescription \n\u274c No Needles \n\u274c No Doctors",
+        "value_prop_text": "✅ Morning Wood Back ✅ Higher Sex Drive \n✅ Stronger Erections \n❌ No Prescription \n❌ No Needles \n❌ No Doctors",
         "show_klaviyo_popup": false,
         "klaviyo_form_id": "WaGiht",
         "klaviyo_popup_delay": "0",
-        "desc_text": "<p><strong>Just 2 gummies a day to support testosterone that fades after 50, so you're ready when the moment comes.</strong></p>",
+        "desc_text": "<p>✌️ Just <strong>2 gummies</strong> a day to support testosterone that fades after 50, so you're <em>ready</em> when the moment comes.</p>",
         "desc_image": "shopify://shop_images/gummy_hero.webp",
         "option1_title": "BUY 2 GET 1 FREE",
         "option1_subtitle": "Delivered Every 90 Days",
@@ -41,9 +43,7 @@
         "option2_price_tag": "$1.46 / Day",
         "option2_supply": "30 DAY SUPPLY",
         "option2_selling_plan": "12124750135",
-        "show_arrows": true,
-        "hide_product_title": true,
-        "add_to_cart_text": "GET 1 BAG FREE"
+        "show_arrows": true
       }
     },
     "real_results": {
@@ -299,7 +299,7 @@
       "settings": {
         "heading": "HOW DOES CHAD BITES WORK?",
         "subtext": "Maximize your potential naturally, quickly, and easily *",
-        "cta_text": "GET 1 BOTTLE FREE",
+        "cta_text": "GET 1 BAG FREE",
         "cta_url": ""
       }
     },
@@ -354,7 +354,7 @@
         "heading": "HIGH T MADE EASY",
         "subtext": "Pro Athletes Have Been Using This Stack for Years Because They Can't Touch TRT. Now It's in a Blackberry Gummy",
         "product_image": "shopify://shop_images/hand_pouch_black.webp",
-        "cta_text": "GET 1 BOTTLE FREE",
+        "cta_text": "GET 1 Bag FREE",
         "cta_url": ""
       }
     },
@@ -366,7 +366,7 @@
         "heading_line2": "A MODERN EPIDEMIC",
         "chart_alt": "T levels with Chad Bites",
         "paragraph_1": "<p><strong>Test levels</strong> have been dropping by 1% every year since 1980. Stress, poor sleep, processed diets, and toxins are destroying natural hormone production.</p>",
-        "paragraph_2": "<p>The impact? Low test drains energy, strength, and focus\u2014making it harder to perform at your best in life and the gym.</p>",
+        "paragraph_2": "<p>The impact? Low test drains energy, strength, and focus—making it harder to perform at your best in life and the gym.</p>",
         "paragraph_3": "<p><strong>The good news:</strong> Chad Bites helps you reclaim your edge with natural test support for energy, focus, and strength.</p>"
       }
     },
@@ -488,8 +488,8 @@
       "settings": {
         "heading_line1": "ZERO RISK.",
         "heading_line2": "ALL REWARD.",
-        "body_text": "Try Chad Bites for 90 days. If you don't feel your edge return\u2014if you don't see real, measurable changes in your energy, drive, physique, and confidence\u2014we refund your last order. No questions asked. No hoops to jump through.",
-        "cta_text": "GET 1 BOTTLE FREE",
+        "body_text": "Try Chad Bites for 90 days. If you don't feel your edge return—if you don't see real, measurable changes in your energy, drive, physique, and confidence—we refund your last order. No questions asked. No hoops to jump through.",
+        "cta_text": "GET 1 Bag FREE",
         "cta_url": "",
         "badge_top_text": "90 DAY",
         "badge_bottom_text": "MONEY-BACK GUARANTEE"
