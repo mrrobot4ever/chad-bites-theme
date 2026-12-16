@@ -2760,6 +2760,7 @@ ul, ol { list-style: none; }
 }
 
 .product-meta {
+  padding-bottom: 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
