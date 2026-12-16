@@ -12,9 +12,10 @@
     "quiz": {
       "type": "quiz",
       "settings": {
+        "hide_header_footer": true,
         "step1_heading": "WARNING: THIS IS NOT A TEST BOOSTER",
         "step1_body": "Pro Athletes Have Been Using This Stack for Years Because They Can't Touch TRT. Now It's in a Blackberry Gummy",
-        "step1_image": "shopify://shop_images/Outdoor_gym_Test_Max_Gummies_pouch.webp",
+        "step1_image": "shopify://shop_images/creatine_ba_white_50s_cowboy_pool.webp",
         "step1_button": "Get 1 Bag Free",
         "skip_quiz_text": "No Thanks, I'll Pay Full Price",
         "skip_quiz_url": "shopify://products/testosterone-gummies",
