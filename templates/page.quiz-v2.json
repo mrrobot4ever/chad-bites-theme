@@ -37,7 +37,7 @@
         "step8_image": "shopify://shop_images/Outdoor_gym_Test_Max_Gummies_pouch.webp",
         "step8_button": "Continue",
         "step9_question": "WHAT IS YOUR BODY TYPE?",
-        "step9_answers": "Lean and muscular|Average build|Soft with some muscle|Overweight / out of shape",
+        "step9_answers": "Lean|Average|Soft|Out of Shape",
         "step10_question": "HOW MANY HOURS OF SLEEP DO YOU GET?",
         "step10_answers": "Less than 5 hours|5–6 hours|7–8 hours|More than 8 hours",
         "step11_heading": "ANALYZING YOUR ANSWERS…",
