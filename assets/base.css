@@ -3400,4 +3400,5 @@ ul, ol { list-style: none; }
 /* text-max-v3: description text matches meta items */
 .template-product-text-max-v3 .product-description {
   font-size: 1.0rem;
+  color: #ffffff;
 }
