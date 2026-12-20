@@ -1,0 +1,669 @@
+{% if section.settings.show_klaviyo_popup and section.settings.klaviyo_form_id != blank %}
+<script>
+  (function() {
+    var delay = {{ section.settings.klaviyo_popup_delay | default: 0 }} * 1000;
+    var formId = '{{ section.settings.klaviyo_form_id }}';
+    setTimeout(function() {
+      window._klOnsite = window._klOnsite || [];
+      window._klOnsite.push(['openForm', formId]);
+    }, delay);
+  })();
+</script>
+{% endif %}
+<section class="product-section section-padding" data-section-id="{{ section.id }}">
+  <div class="container">
+    {% assign current_variant = product.selected_or_first_available_variant %}
+
+    <div class="product-layout">
+      <div class="product-gallery">
+        <div class="product-carousel">
+          <div class="product-carousel-main">
+            {% assign product_images = product.media | where: "media_type", "image" %}
+            {% if product_images.size > 0 %}
+              {% for media_item in product_images %}
+              {% assign image = media_item %}
+                <div class="product-carousel-slide{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}">
+                  <img src="{{ image.preview_image | image_url: width: 1000 }}"
+                       alt="{{ image.alt | escape | default: product.title }}"
+                       loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+                </div>
+              {% endfor %}
+            {% else %}
+              <div class="product-carousel-slide active">
+                {{ 'product-1' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+          </div>
+          {% if product_images.size > 1 %}
+            {% if section.settings.show_arrows %}<button class="product-carousel-arrow product-carousel-prev" onclick="carouselNav(-1)" aria-label="Previous image">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button class="product-carousel-arrow product-carousel-next" onclick="carouselNav(1)" aria-label="Next image">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>{% endif %}
+            {% comment %}thumbnails removed{% endcomment %}{% if false %}<div>
+              {% for media_item in product_images %}
+              {% assign image = media_item %}
+                <div class="product-carousel-thumb{% if forloop.first %} active{% endif %}" onclick="carouselGo({{ forloop.index0 }})" aria-label="View image {{ forloop.index }}">
+                  <img src="{{ image.preview_image | image_url: width: 200 }}" alt="{{ image.alt | escape | default: product.title }}" style="width:70px !important;height:70px !important;object-fit:cover !important;display:block !important;position:absolute;top:0;left:0;">
+                </div>
+              {% endfor %}
+            </div>{% endif %}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="product-info">
+
+        
+
+        
+
+        {% unless section.settings.hide_product_title %}
+        <h1 class="product-title" style="margin-top:24px;">{{ product.title }}</h1>
+        {% endunless %}
+
+        {% assign desc_content = section.settings.desc_text | default: product.description %}
+        {% if desc_content != blank %}
+          <div class="product-description-box">
+            <div class="product-description">{{ desc_content }}</div>
+            <div class="product-desc-img">
+              {% if section.settings.desc_image != blank %}
+                <img src="{{ section.settings.desc_image | image_url: width: 400 }}" alt="" loading="lazy">
+              {% else %}
+                <div class="product-desc-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% form 'product', product, id: 'product-form' %}
+          <input type="hidden" name="id" id="selectedVariantId" value="{{ section.settings.option1_variant_id | default: product.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="selling_plan" id="selectedSellingPlan" value="{{ section.settings.option1_selling_plan }}">
+          <input type="hidden" name="quantity" value="1">
+
+          {% if section.settings.hide_radio_cards %}
+          <div class="product-value-prop">
+            <h3 class="product-value-prop-heading">{{ section.settings.value_prop_heading | default: "Wake Up Ready Again" }}</h3>
+            <p class="product-value-prop-text">{{ section.settings.value_prop_text | default: "2 gummies with your morning coffee support the blood flow and testosterone that fade after 50, so you're ready when the moment comes, without planning around a pill." }}</p>
+          </div>
+          {% else %}
+          <div class="product-radio-cards">
+            <label class="product-radio-card selected" onclick="selectOffer(this, '{{ section.settings.option1_variant_id }}', '{{ section.settings.option1_selling_plan }}')">
+              <input type="radio" name="offer_select" value="1" checked style="display:none;">
+              <div class="radio-dot"></div>
+              <div class="radio-card-text">
+                <span class="radio-card-title">{{ section.settings.option1_title | default: "BUY 2 GET 1 FREE" }}</span>
+                <span class="radio-card-sub">{{ section.settings.option1_subtitle | default: "Delivered Every 3 Months • Cancel or Pause in 2 Clicks" }}</span>
+              </div>
+              <div class="radio-price-tag"><span class="price-tag-main">{{ section.settings.option1_price_tag | default: "$0.97 / Day" }}</span><span class="price-tag-supply">{{ section.settings.option1_supply | default: "90 DAY SUPPLY" }}</span></div>
+            </label>
+            <label class="product-radio-card" onclick="selectOffer(this, '{{ section.settings.option2_variant_id }}', '{{ section.settings.option2_selling_plan }}')">
+              <input type="radio" name="offer_select" value="2" style="display:none;">
+              <div class="radio-dot"></div>
+              <div class="radio-card-text">
+                <span class="radio-card-title">{{ section.settings.option2_title | default: "BUY 1 BOTTLE" }}</span>
+                <span class="radio-card-sub">{{ section.settings.option2_subtitle | default: "Delivered Monthly • Cancel or Pause in 2 Clicks" }}</span>
+              </div>
+              <div class="radio-price-tag radio-price-tag--silver"><span class="price-tag-main">{{ section.settings.option2_price_tag | default: "$1.46 / Day" }}</span><span class="price-tag-supply">{{ section.settings.option2_supply | default: "30 DAY SUPPLY" }}</span></div>
+            </label>
+          </div>
+          {% endif %}
+
+        <div class="product-app-blocks">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when '@app' %}
+                {% render block %}
+            {% endcase %}
+          {% endfor %}
+        </div>
+
+          <button type="submit" name="add"
+                  class="btn btn-primary btn-lg add-to-cart-btn"
+                  {% unless current_variant.available %}disabled{% endunless %}>
+            {% if current_variant.available %}
+              {{ section.settings.add_to_cart_text | default: 'ADD TO CART' }}
+            {% else %}
+              {{ 'products.product.sold_out' | t }}
+            {% endif %}
+          </button>
+
+        {% endform %}
+
+        <div class="product-meta">
+          <div class="product-meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            {{ section.settings.meta_guarantee }}
+          </div>
+          <div class="product-meta-item">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+            {{ section.settings.meta_shipping }}
+          </div>
+        </div>
+
+
+        {% assign desc_content = section.settings.desc_text | default: product.description %}
+        {% if desc_content != blank %}
+          <div class="product-description-box">
+            <div class="product-description">{{ desc_content }}</div>
+            <div class="product-desc-img">
+              {% if section.settings.desc_image != blank %}
+                <img src="{{ section.settings.desc_image | image_url: width: 400 }}" alt="" loading="lazy">
+              {% else %}
+                <div class="product-desc-img-placeholder">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    var section = document.querySelector('[data-section-id="{{ section.id }}"]');
+    if (!section) return;
+
+    var variantButtons = section.querySelectorAll('.variant-option');
+    var select = section.querySelector('#ProductSelect-{{ section.id }}');
+    var product = {{ product | json }};
+
+    variantButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var group = btn.parentNode;
+        group.querySelectorAll('.variant-option').forEach(function(b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+
+        var selectedOptions = [];
+        section.querySelectorAll('.variant-selector').forEach(function(selector) {
+          var selected = selector.querySelector('.variant-option.selected');
+          if (selected) selectedOptions.push(selected.getAttribute('data-value'));
+        });
+
+        var variantTitle = selectedOptions.join(' / ');
+        for (var i = 0; i < product.variants.length; i++) {
+          if (product.variants[i].title === variantTitle) {
+            select.value = product.variants[i].id;
+            var priceEl = section.querySelector('#ProductPriceValue-{{ section.id }}');
+            if (priceEl) priceEl.textContent = Shopify.formatMoney ? Shopify.formatMoney(product.variants[i].price) : '$' + (product.variants[i].price / 100).toFixed(2);
+            var addBtn = section.querySelector('.add-to-cart-btn');
+            if (product.variants[i].available) {
+              addBtn.disabled = false;
+              addBtn.textContent = '{{ section.settings.add_to_cart_text | default: "ADD TO CART" }}';
+            } else {
+              addBtn.disabled = true;
+              addBtn.textContent = '{{ "products.product.sold_out" | t }}';
+            }
+            break;
+          }
+        }
+      });
+    });
+  })();
+</script>
+
+
+<script>
+  (function() {
+    var form = document.getElementById('product-form');
+    if (!form) return;
+    form.addEventListener('submit', function(e) {
+      if ('{{ settings.cart_type }}' !== 'drawer') return;
+      e.preventDefault();
+      var btn = form.querySelector('.add-to-cart-btn');
+      var origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+      var formData = new FormData(form);
+      fetch('/cart/add.js', {
+        method: 'POST',
+        body: formData
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(item) {
+        btn.textContent = 'Added!';
+        setTimeout(function() {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }, 1500);
+        fetch('/cart.js').then(function(r) { return r.json(); }).then(function(cart) {
+          var countEl = document.getElementById('cart-count');
+          if (countEl) countEl.textContent = cart.item_count;
+          var overlay = document.getElementById('cart-drawer-overlay');
+          var drawer = document.getElementById('cart-drawer');
+          if (overlay && drawer) {
+            updateCartDrawer(cart);
+            overlay.classList.add('is-open');
+            drawer.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+          }
+        });
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.textContent = origText;
+      });
+    });
+  })();
+</script>
+
+<style>
+  .product-carousel { position: relative; }
+  .product-carousel-main { position: relative; overflow: hidden; border-radius: 12px; }
+  .product-carousel-slide { display: none; }
+  .product-carousel-slide.active { display: block; }
+  .product-carousel-slide img { width: 100%; height: auto; display: block; }
+  .product-carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    transition: background 0.2s;
+  }
+  .product-carousel-arrow:hover { background: rgba(0,0,0,0.7); }
+  .product-carousel-prev { left: 10px; }
+  .product-carousel-next { right: 10px; }
+  
+
+  /* Radio offer cards */
+  .product-value-prop {
+    margin-bottom: 20px;
+    padding: 12px 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .product-value-prop-heading {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    margin: 0 0 10px;
+  }
+  .product-value-prop-text {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .product-radio-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  @media (min-width: 768px) {
+    .product-value-prop {
+    margin-bottom: 20px;
+    padding: 12px 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .product-value-prop-heading {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text);
+    margin: 0 0 10px;
+  }
+  .product-value-prop-text {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .product-radio-cards { margin-bottom: 20px; }
+  }
+  .product-radio-card {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    padding: 0;
+    border-radius: 10px;
+    border: 2px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.03);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .product-radio-card:hover {
+    border-color: rgba(77,124,254,0.3);
+  }
+  .product-radio-card.selected {
+    border-color: var(--color-accent);
+    background: rgba(77,124,254,0.06);
+  }
+  .radio-dot {
+    width: 20px;
+    height: 20px;
+    align-self: center;
+    margin-left: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    flex-shrink: 0;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .product-radio-card.selected .radio-dot {
+    border-color: var(--color-accent);
+  }
+  .product-radio-card.selected .radio-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+  .radio-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: center;
+    padding: 16px 0;
+  }
+  .radio-card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--color-text);
+  }
+  .radio-card-sub {
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 768px) {
+    .radio-card-sub { font-size: 0.8rem; }
+  }
+
+  /* Price tag badge */
+  .product-radio-card {
+    position: relative;
+    overflow: hidden;
+    padding-right: 0;
+  }
+  .radio-price-tag {
+    margin-left: auto;
+    flex-shrink: 0;
+    align-self: stretch;
+    background: #E5A100;
+    color: #111;
+    font-size: 0.94rem;
+    font-weight: 700;
+    padding: 0 14px 0 40px;
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    clip-path: polygon(28px 0%, 100% 0%, 100% 100%, 28px 100%, 0% 50%);
+    margin-right: -2px;
+  }
+  .price-tag-main {
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .price-tag-supply {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+  }
+  .radio-price-tag--silver {
+    background: #C0C0C0;
+  }
+</style>
+
+<script>
+  var carouselIndex = 0;
+  function carouselGo(idx) {
+    var slides = document.querySelectorAll('.product-carousel-slide');
+    var thumbs = document.querySelectorAll('.product-carousel-thumb');
+    if (idx < 0) idx = slides.length - 1;
+    if (idx >= slides.length) idx = 0;
+    slides.forEach(function(s) { s.classList.remove('active'); });
+    thumbs.forEach(function(t) { t.classList.remove('active'); });
+    slides[idx].classList.add('active');
+    if (thumbs[idx]) thumbs[idx].classList.add('active');
+    carouselIndex = idx;
+  }
+  function carouselNav(dir) { carouselGo(carouselIndex + dir); }
+
+  var autoSlide = setInterval(function() { carouselNav(1); }, 2800);
+  var carouselEl = document.querySelector('.product-carousel');
+  if (carouselEl) {
+    carouselEl.addEventListener('mouseenter', function() { clearInterval(autoSlide); });
+    carouselEl.addEventListener('mouseleave', function() { autoSlide = setInterval(function() { carouselNav(1); }, 2800); });
+  }
+
+  function selectOffer(el, variantId, sellingPlan) {
+    document.querySelectorAll('.product-radio-card').forEach(function(c) { c.classList.remove('selected'); });
+    el.classList.add('selected');
+    document.getElementById('selectedVariantId').value = variantId;
+    document.getElementById('selectedSellingPlan').value = sellingPlan || '';
+  }
+</script>
+
+
+<!-- Stamped -->
+<script>function myInit(){ StampedFn.init({
+apiKey: 'aba36bc9-d316-444a-8be5-a60452429b62',
+sId: '362781' }); }</script>
+<script async onload="myInit()" type="text/javascript" src="https://cdn1.stamped.io/files/widget.min.js"></script>
+<!-- End Stamped -->
+
+{% schema %}
+{
+  "name": "Product page v3",
+  "settings": [
+    {
+      "type": "text",
+      "id": "meta_shipping",
+      "label": "Shipping meta text",
+      "default": "Fast + Free Shipping"
+    },
+    {
+      "type": "text",
+      "id": "meta_guarantee",
+      "label": "Guarantee meta text",
+      "default": "Higher T or Your Money Back"
+    },
+
+    
+    {
+      "type": "header",
+      "content": "Layout Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_product_title",
+      "label": "Hide product title",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "add_to_cart_text",
+      "label": "Add to cart button text",
+      "default": "ADD TO CART"
+    },
+    {
+      "type": "header",
+      "content": "Value Proposition (replaces radio cards)"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_radio_cards",
+      "label": "Hide radio cards and show value proposition",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "value_prop_heading",
+      "label": "Value proposition heading",
+      "default": "Wake Up Ready Again"
+    },
+    {
+      "type": "richtext",
+      "id": "value_prop_text",
+      "label": "Value proposition text",
+      "default": "<p>2 gummies with your morning coffee support the blood flow and testosterone that fade after 50, so you're ready when the moment comes, without planning around a pill.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Klaviyo Popup"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_klaviyo_popup",
+      "label": "Show Klaviyo popup",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_form_id",
+      "label": "Klaviyo form ID",
+      "default": "WaGiht"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_popup_delay",
+      "label": "Popup delay (seconds)",
+      "default": "0"
+    },
+    {
+      "type": "header",
+      "content": "Description Box"
+    },
+    {
+      "type": "richtext",
+      "id": "desc_text",
+      "label": "Description text (overrides product description)"
+    },
+    {
+      "type": "header",
+      "content": "Description Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "desc_image",
+      "label": "Description image (square)"
+    },
+    {
+      "type": "header",
+      "content": "Offer Option 1"
+    },
+    {
+      "type": "text",
+      "id": "option1_title",
+      "label": "Option 1 title",
+      "default": "BUY 2 GET 1 FREE"
+    },
+    {
+      "type": "text",
+      "id": "option1_subtitle",
+      "label": "Option 1 subtitle",
+      "default": "Delivered Every 3 Months • Cancel or Pause in 2 Clicks"
+    },
+    {
+      "type": "text",
+      "id": "option1_variant_id",
+      "label": "Option 1 variant ID",
+      "default": "50559936594231"
+    },
+    {
+      "type": "text",
+      "id": "option1_price_tag",
+      "label": "Option 1 price tag",
+      "default": "$0.97 / Day"
+    },
+    {
+      "type": "text",
+      "id": "option1_supply",
+      "label": "Option 1 supply text",
+      "default": "90 DAY SUPPLY"
+    },
+    {
+      "type": "text",
+      "id": "option1_selling_plan",
+      "label": "Option 1 selling plan ID",
+      "default": "12120949047"
+    },
+    {
+      "type": "header",
+      "content": "Offer Option 2"
+    },
+    {
+      "type": "text",
+      "id": "option2_title",
+      "label": "Option 2 title",
+      "default": "BUY 1 BOTTLE"
+    },
+    {
+      "type": "text",
+      "id": "option2_subtitle",
+      "label": "Option 2 subtitle",
+      "default": "Delivered Monthly • Cancel or Pause in 2 Clicks"
+    },
+    {
+      "type": "text",
+      "id": "option2_variant_id",
+      "label": "Option 2 variant ID",
+      "default": "50559936561463"
+    },
+    {
+      "type": "text",
+      "id": "option2_price_tag",
+      "label": "Option 2 price tag",
+      "default": "$1.46 / Day"
+    },
+    {
+      "type": "text",
+      "id": "option2_supply",
+      "label": "Option 2 supply text",
+      "default": "30 DAY SUPPLY"
+    },
+    {
+      "type": "text",
+      "id": "option2_selling_plan",
+      "label": "Option 2 selling plan ID",
+      "default": "12124750135"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show navigation arrows",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}
