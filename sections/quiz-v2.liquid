@@ -22,7 +22,7 @@
     <!-- STEP 1: Intro/Warning -->
     <div class="quiz-step quiz-step--active" data-step="1">
       <h2 class="quiz-heading">{{ section.settings.step1_heading | default: "WARNING: THIS IS NOT ANOTHER SCAM TEST BOOSTER" }}</h2>
-      <div class="quiz-circle-image">
+      <div class="quiz-square-image">
         {% if section.settings.step1_image != blank %}
           <img src="{{ section.settings.step1_image | image_url: width: 400 }}" alt="">
         {% endif %}
