@@ -145,11 +145,23 @@
     <!-- STEP 9: Body composition -->
     <div class="quiz-step" data-step="9">
       <h2 class="quiz-heading">{{ section.settings.step9_question | default: "HOW WOULD YOU DESCRIBE YOUR CURRENT BODY COMPOSITION?" }}</h2>
-      <div class="quiz-options">
-        {% assign step9_answers = section.settings.step9_answers | default: "Lean and muscular|Average build|Soft with some muscle|Overweight / out of shape" | split: "|" %}
-        {% for answer in step9_answers %}
-          <button class="quiz-option" onclick="quizSelectAnswer(9, {{ forloop.index0 }}, this)">{{ answer }}</button>
-        {% endfor %}
+      <div class="quiz-age-grid">
+        <button class="quiz-age-card" onclick="quizSelectAnswer(9, 0, this)">
+          <img src="{{ 'quiz-body-lean.jpg' | asset_url }}" alt="Lean" loading="lazy">
+          <span class="quiz-age-label">Lean</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(9, 1, this)">
+          <img src="{{ 'quiz-body-average.jpg' | asset_url }}" alt="Average" loading="lazy">
+          <span class="quiz-age-label">Average</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(9, 2, this)">
+          <img src="{{ 'quiz-body-soft.jpg' | asset_url }}" alt="Soft" loading="lazy">
+          <span class="quiz-age-label">Soft</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(9, 3, this)">
+          <img src="{{ 'quiz-body-outofshape.jpg' | asset_url }}" alt="Out of Shape" loading="lazy">
+          <span class="quiz-age-label">Out of Shape</span>
+        </button>
       </div>
     </div>
 
