@@ -111,23 +111,23 @@
       <h2 class="quiz-heading">{{ section.settings.step7_question | default: "WHAT RESULTS ARE YOU EXPECTING FROM INCREASED TESTOSTERONE?" }}</h2>
       <div class="quiz-age-grid">
         <button class="quiz-age-card" onclick="quizSelectAnswer(7, 0, this)">
-          <img src="{{ 'quiz-results-muscle.jpg' | asset_url }}" alt="Increased muscle mass" loading="lazy">
-          <span class="quiz-age-label">Muscle & Strength</span>
+          <img src="{{ 'quiz-results-energy.jpg' | asset_url }}" alt="More Energy" loading="lazy">
+          <span class="quiz-age-label">More Energy</span>
         </button>
         <button class="quiz-age-card" onclick="quizSelectAnswer(7, 1, this)">
-          <img src="{{ 'quiz-results-weightloss.jpg' | asset_url }}" alt="Weight loss" loading="lazy">
-          <span class="quiz-age-label">Weight Loss</span>
+          <img src="{{ 'quiz-results-muscle.jpg' | asset_url }}" alt="Gain Muscle" loading="lazy">
+          <span class="quiz-age-label">Gain Muscle</span>
         </button>
         <button class="quiz-age-card" onclick="quizSelectAnswer(7, 2, this)">
-          <img src="{{ 'quiz-results-energy.jpg' | asset_url }}" alt="Higher energy" loading="lazy">
-          <span class="quiz-age-label">Higher Energy</span>
-        </button>
-        <button class="quiz-age-card" onclick="quizSelectAnswer(7, 3, this)">
-          <img src="{{ 'quiz-results-drive.jpg' | asset_url }}" alt="Better sex drive" loading="lazy">
+          <img src="{{ 'quiz-results-drive.jpg' | asset_url }}" alt="Sex Drive" loading="lazy">
           <span class="quiz-age-label">Sex Drive</span>
         </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(7, 3, this)">
+          <img src="{{ 'quiz-results-weightloss.jpg' | asset_url }}" alt="Lose The Gut" loading="lazy">
+          <span class="quiz-age-label">Lose The Gut</span>
+        </button>
       </div>
-      <button class="quiz-option" onclick="quizSelectAnswer(7, 4, this)" style="margin-top:12px;">All of the Above</button>
+      <button class="quiz-option" onclick="quizSelectAnswer(7, 4, this)" style="margin-top:12px;">All of The Above</button>
     </div>
 
     <!-- STEP 8: Congratulations -->
