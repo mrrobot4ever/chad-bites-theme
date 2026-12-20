@@ -61,6 +61,9 @@
 
         <div class="product-rating-line">{{ section.settings.rating_line_text | default: "⭐️⭐️⭐️⭐️⭐️ Rated 4.9 By 10,000+ Guys" }}</div>
         <h2 class="product-value-prop-heading" style="margin-top:12px;">{{ section.settings.value_prop_heading | default: "Wake Up Ready Again" }}</h2>
+        {% if section.settings.value_prop_text != blank %}
+        <div class="product-value-prop-text">{{ section.settings.value_prop_text }}</div>
+        {% endif %}
 
         {% assign desc_content = section.settings.desc_text | default: product.description %}
         {% if desc_content != blank %}
@@ -109,7 +112,7 @@
               <div class="radio-price-tag radio-price-tag--silver"><span class="price-tag-main">{{ section.settings.option2_price_tag | default: "$1.46 / Day" }}</span><span class="price-tag-supply">{{ section.settings.option2_supply | default: "30 DAY SUPPLY" }}</span></div>
             </label>
           </div>
-          {% endif %}
+          {% endunless %}
 
         <div class="product-app-blocks">
           {% for block in section.blocks %}
