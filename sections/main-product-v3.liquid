@@ -61,9 +61,7 @@
 
         <div class="product-rating-line">{{ section.settings.rating_line_text | default: "⭐️⭐️⭐️⭐️⭐️ Rated 4.9 By 10,000+ Guys" }}</div>
         <h2 class="product-value-prop-heading" style="margin-top:12px;">{{ section.settings.value_prop_heading | default: "Wake Up Ready Again" }}</h2>
-        {% if section.settings.value_prop_text != blank %}
-        <div class="product-value-prop-text">{{ section.settings.value_prop_text }}</div>
-        {% endif %}
+        <div class="product-value-prop-text">{{ section.settings.value_prop_text | default: "<p>2 gummies with your morning coffee support the blood flow and testosterone that fade after 50, so you're ready when the moment comes, without planning around a pill.</p>" }}</div>
 
         {% assign desc_content = section.settings.desc_text | default: product.description %}
         {% if desc_content != blank %}
@@ -472,8 +470,6 @@ sId: '362781' }); }</script>
       "label": "Guarantee meta text",
       "default": "Higher T or Your Money Back"
     },
-
-    
     {
       "type": "header",
       "content": "Rating Line"
@@ -482,17 +478,7 @@ sId: '362781' }); }</script>
       "type": "text",
       "id": "rating_line_text",
       "label": "Rating line text",
-      "default": "⭐️⭐️⭐️⭐️⭐️ Rated 4.9 By 10,000+ Guys"
-    },
-    {
-      "type": "header",
-      "content": "Layout Options"
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_product_title",
-      "label": "Hide product title",
-      "default": false
+      "default": "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f Rated 4.9 By 10,000+ Guys"
     },
     {
       "type": "text",
@@ -570,7 +556,7 @@ sId: '362781' }); }</script>
       "type": "text",
       "id": "option1_subtitle",
       "label": "Option 1 subtitle",
-      "default": "Delivered Every 3 Months • Cancel or Pause in 2 Clicks"
+      "default": "Delivered Every 3 Months \u2022 Cancel or Pause in 2 Clicks"
     },
     {
       "type": "text",
@@ -610,7 +596,7 @@ sId: '362781' }); }</script>
       "type": "text",
       "id": "option2_subtitle",
       "label": "Option 2 subtitle",
-      "default": "Delivered Monthly • Cancel or Pause in 2 Clicks"
+      "default": "Delivered Monthly \u2022 Cancel or Pause in 2 Clicks"
     },
     {
       "type": "text",
@@ -649,4 +635,5 @@ sId: '362781' }); }</script>
     }
   ]
 }
+
 {% endschema %}
