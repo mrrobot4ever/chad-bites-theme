@@ -81,16 +81,6 @@
       </div>
     </div>
 
-    <!-- STEP 4: Stress -->
-    <div class="quiz-step" data-step="4" style="display:none !important;">
-      <h2 class="quiz-heading">{{ section.settings.step4_question | default: "Do you have stress symptoms during the day? Like feeling tired, cranky, foggy, or moody." }}</h2>
-      <div class="quiz-options">
-        {% assign step4_answers = section.settings.step4_answers | default: "Yes|No" | split: "|" %}
-        {% for answer in step4_answers %}
-          <button class="quiz-option" onclick="quizSelectAnswer(4, {{ forloop.index0 }}, this)">{{ answer }}</button>
-        {% endfor %}
-      </div>
-    </div>
 
     <!-- STEP 5: Energy at 3PM -->
     <div class="quiz-step" data-step="5">
