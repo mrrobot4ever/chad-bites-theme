@@ -85,11 +85,23 @@
     <!-- STEP 5: Energy at 3PM -->
     <div class="quiz-step" data-step="5">
       <h2 class="quiz-heading">{{ section.settings.step5_question | default: "HOW'S YOUR ENERGY AT 3PM COMPARED TO WHEN YOU WAKE UP?" }}</h2>
-      <div class="quiz-options">
-        {% assign step5_answers = section.settings.step5_answers | default: "Completely drained. I need caffeine or a nap|Noticeably lower - afternoon slump hits hard|Slightly tired - still functional but slower|Same energy - no afternoon crash" | split: "|" %}
-        {% for answer in step5_answers %}
-          <button class="quiz-option" onclick="quizSelectAnswer(5, {{ forloop.index0 }}, this)">{{ answer }}</button>
-        {% endfor %}
+      <div class="quiz-age-grid">
+        <button class="quiz-age-card" onclick="quizSelectAnswer(5, 0, this)">
+          <img src="{{ 'quiz-energy-drained.jpg' | asset_url }}" alt="Completely drained" loading="lazy">
+          <span class="quiz-age-label">Completely Drained</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(5, 1, this)">
+          <img src="{{ 'quiz-energy-lower.jpg' | asset_url }}" alt="Noticeably lower" loading="lazy">
+          <span class="quiz-age-label">Noticeably Lower</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(5, 2, this)">
+          <img src="{{ 'quiz-energy-tired.jpg' | asset_url }}" alt="Slightly tired" loading="lazy">
+          <span class="quiz-age-label">Slightly Tired</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(5, 3, this)">
+          <img src="{{ 'quiz-energy-same.jpg' | asset_url }}" alt="Same energy" loading="lazy">
+          <span class="quiz-age-label">Same Energy</span>
+        </button>
       </div>
     </div>
 
