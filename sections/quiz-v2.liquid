@@ -61,11 +61,23 @@
     <!-- STEP 3: Biggest concern -->
     <div class="quiz-step" data-step="3">
       <h2 class="quiz-heading">{{ section.settings.step3_question | default: "What's your biggest concern about your masculine health right now?" }}</h2>
-      <div class="quiz-options">
-        {% assign step3_answers = section.settings.step3_answers | default: "Energy levels|Muscle mass and strength|Sex drive and performance|Mental focus and clarity|Weight loss" | split: "|" %}
-        {% for answer in step3_answers %}
-          <button class="quiz-option" onclick="quizSelectAnswer(3, {{ forloop.index0 }}, this)">{{ answer }}</button>
-        {% endfor %}
+      <div class="quiz-age-grid">
+        <button class="quiz-age-card" onclick="quizSelectAnswer(3, 0, this)">
+          <img src="{{ 'quiz-concern-energy.jpg' | asset_url }}" alt="Energy levels" loading="lazy">
+          <span class="quiz-age-label">Energy Levels</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(3, 1, this)">
+          <img src="{{ 'quiz-concern-muscle.jpg' | asset_url }}" alt="Muscle mass and strength" loading="lazy">
+          <span class="quiz-age-label">Muscle & Strength</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(3, 2, this)">
+          <img src="{{ 'quiz-concern-drive.jpg' | asset_url }}" alt="Sex drive and performance" loading="lazy">
+          <span class="quiz-age-label">Drive & Performance</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(3, 3, this)">
+          <img src="{{ 'quiz-concern-weight.jpg' | asset_url }}" alt="Weight loss" loading="lazy">
+          <span class="quiz-age-label">Weight Loss</span>
+        </button>
       </div>
     </div>
 
