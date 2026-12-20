@@ -84,6 +84,7 @@
           <input type="hidden" name="selling_plan" id="selectedSellingPlan" value="{{ section.settings.option1_selling_plan }}">
           <input type="hidden" name="quantity" value="1">
 
+          {% unless section.settings.hide_radio_cards %}
           <div class="product-radio-cards">
             <label class="product-radio-card selected" onclick="selectOffer(this, '{{ section.settings.option1_variant_id }}', '{{ section.settings.option1_selling_plan }}')">
               <input type="radio" name="offer_select" value="1" checked style="display:none;">
@@ -104,6 +105,7 @@
               <div class="radio-price-tag radio-price-tag--silver"><span class="price-tag-main">{{ section.settings.option2_price_tag | default: "$1.46 / Day" }}</span><span class="price-tag-supply">{{ section.settings.option2_supply | default: "30 DAY SUPPLY" }}</span></div>
             </label>
           </div>
+          {% endunless %}
 
         <div class="product-app-blocks">
           {% for block in section.blocks %}
@@ -489,6 +491,12 @@ sId: '362781' }); }</script>
       "id": "add_to_cart_text",
       "label": "Add to cart button text",
       "default": "ADD TO CART"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_radio_cards",
+      "label": "Hide buy option radio boxes",
+      "default": false
     },
     {
       "type": "header",
