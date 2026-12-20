@@ -27,7 +27,7 @@
           <img src="{{ section.settings.step1_image | image_url: width: 400 }}" alt="">
         {% endif %}
       </div>
-      <p class="quiz-body">{{ section.settings.step1_body | default: "Before we give you access to the most potent testosterone stack on earth - used by A list actors and professional athletes. We need to ask you some questions. You must be over 18 to continue." }}</p>
+      <div class="quiz-body">{{ section.settings.step1_body | default: "<p>Before we give you access to the most potent testosterone stack on earth - used by A list actors and professional athletes. We need to ask you some questions. You must be over 18 to continue.</p>" }}</div>
       <button class="quiz-btn quiz-btn--cta" onclick="quizNext(2)">{{ section.settings.step1_button | default: "Agree and Continue" }}</button>
       {% if section.settings.skip_quiz_text != blank %}
         <a href="{{ section.settings.skip_quiz_url | default: '#' }}" class="quiz-skip-link">{{ section.settings.skip_quiz_text }}</a>
@@ -1214,10 +1214,10 @@
       "default": "WARNING: THIS IS NOT ANOTHER SCAM TEST BOOSTER"
     },
     {
-      "type": "textarea",
+      "type": "richtext",
       "id": "step1_body",
       "label": "Step 1 body text",
-      "default": "Before we give you access to the most potent testosterone stack on earth - used by A list actors and professional athletes. We need to ask you some questions. You must be over 18 to continue."
+      "default": "<p>Before we give you access to the most potent testosterone stack on earth - used by A list actors and professional athletes. We need to ask you some questions. You must be over 18 to continue.</p>"
     },
     {
       "type": "image_picker",
