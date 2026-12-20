@@ -109,12 +109,25 @@
     <!-- STEP 7: Expected results -->
     <div class="quiz-step" data-step="7">
       <h2 class="quiz-heading">{{ section.settings.step7_question | default: "WHAT RESULTS ARE YOU EXPECTING FROM INCREASED TESTOSTERONE?" }}</h2>
-      <div class="quiz-options">
-        {% assign step7_answers = section.settings.step7_answers | default: "Higher energy that lasts all day|Increased muscle mass and strength|Better sex drive and performance|Improved mental clarity and focus|All of the above" | split: "|" %}
-        {% for answer in step7_answers %}
-          <button class="quiz-option" onclick="quizSelectAnswer(7, {{ forloop.index0 }}, this)">{{ answer }}</button>
-        {% endfor %}
+      <div class="quiz-age-grid">
+        <button class="quiz-age-card" onclick="quizSelectAnswer(7, 0, this)">
+          <img src="{{ 'quiz-results-muscle.jpg' | asset_url }}" alt="Increased muscle mass" loading="lazy">
+          <span class="quiz-age-label">Muscle & Strength</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(7, 1, this)">
+          <img src="{{ 'quiz-results-weightloss.jpg' | asset_url }}" alt="Weight loss" loading="lazy">
+          <span class="quiz-age-label">Weight Loss</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(7, 2, this)">
+          <img src="{{ 'quiz-results-energy.jpg' | asset_url }}" alt="Higher energy" loading="lazy">
+          <span class="quiz-age-label">Higher Energy</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(7, 3, this)">
+          <img src="{{ 'quiz-results-drive.jpg' | asset_url }}" alt="Better sex drive" loading="lazy">
+          <span class="quiz-age-label">Sex Drive</span>
+        </button>
       </div>
+      <button class="quiz-option" onclick="quizSelectAnswer(7, 4, this)" style="margin-top:12px;">All of the Above</button>
     </div>
 
     <!-- STEP 8: Congratulations -->
