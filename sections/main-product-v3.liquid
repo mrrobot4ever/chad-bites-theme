@@ -86,12 +86,6 @@
           <input type="hidden" name="selling_plan" id="selectedSellingPlan" value="{{ section.settings.option1_selling_plan }}">
           <input type="hidden" name="quantity" value="1">
 
-          {% if section.settings.hide_radio_cards %}
-          <div class="product-value-prop">
-            <h3 class="product-value-prop-heading">{{ section.settings.value_prop_heading | default: "Wake Up Ready Again" }}</h3>
-            <p class="product-value-prop-text">{{ section.settings.value_prop_text | default: "2 gummies with your morning coffee support the blood flow and testosterone that fade after 50, so you're ready when the moment comes, without planning around a pill." }}</p>
-          </div>
-          {% else %}
           <div class="product-radio-cards">
             <label class="product-radio-card selected" onclick="selectOffer(this, '{{ section.settings.option1_variant_id }}', '{{ section.settings.option1_selling_plan }}')">
               <input type="radio" name="offer_select" value="1" checked style="display:none;">
@@ -112,7 +106,6 @@
               <div class="radio-price-tag radio-price-tag--silver"><span class="price-tag-main">{{ section.settings.option2_price_tag | default: "$1.46 / Day" }}</span><span class="price-tag-supply">{{ section.settings.option2_supply | default: "30 DAY SUPPLY" }}</span></div>
             </label>
           </div>
-          {% endunless %}
 
         <div class="product-app-blocks">
           {% for block in section.blocks %}
@@ -276,13 +269,6 @@
     margin-top: 0;
   }
 
-  .product-value-prop {
-    margin-bottom: 20px;
-    padding: 12px 6px;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    text-align: center;
-  }
   .product-value-prop-heading {
     font-family: var(--font-heading);
     font-size: 1.3rem;
@@ -313,13 +299,6 @@
     margin-top: 0;
   }
 
-  .product-value-prop {
-    margin-bottom: 20px;
-    padding: 12px 6px;
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 12px;
-    text-align: center;
-  }
   .product-value-prop-heading {
     font-family: var(--font-heading);
     font-size: 1.3rem;
@@ -524,12 +503,6 @@ sId: '362781' }); }</script>
     {
       "type": "header",
       "content": "Value Proposition (replaces radio cards)"
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_radio_cards",
-      "label": "Hide radio cards and show value proposition",
-      "default": false
     },
     {
       "type": "text",
