@@ -82,7 +82,7 @@
     </div>
 
     <!-- STEP 4: Stress -->
-    <div class="quiz-step" data-step="4">
+    <div class="quiz-step" data-step="4" style="display:none !important;">
       <h2 class="quiz-heading">{{ section.settings.step4_question | default: "Do you have stress symptoms during the day? Like feeling tired, cranky, foggy, or moody." }}</h2>
       <div class="quiz-options">
         {% assign step4_answers = section.settings.step4_answers | default: "Yes|No" | split: "|" %}
@@ -869,7 +869,8 @@
         }
         quizScores[mapping.key] = score;
       }
-      quizNext(step + 1);
+      var nextStep = (step === 3) ? 5 : step + 1;
+      quizNext(nextStep);
     };
 
     window.quizNext = function(nextStep) {
