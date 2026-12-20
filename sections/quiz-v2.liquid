@@ -38,11 +38,23 @@
     <div class="quiz-step" data-step="2">
       <h2 class="quiz-heading">{{ section.settings.step2_question | default: "How old are you?" }}</h2>
       <p class="quiz-subtext">{{ section.settings.step2_subtext | default: "This 2-minute assessment analyzes your exact symptoms, lifestyle, and risk factor in order to see if Chad Bites will work for you." }}</p>
-      <div class="quiz-options">
-        {% assign step2_answers = section.settings.step2_answers | default: "50+ Years Old|40-49 Years Old|30-39 Years Old|20-29 Years Old" | split: "|" %}
-        {% for answer in step2_answers %}
-          <button class="quiz-option" onclick="quizSelectAnswer(2, {{ forloop.index0 }}, this)">{{ answer }}</button>
-        {% endfor %}
+      <div class="quiz-age-grid">
+        <button class="quiz-age-card" onclick="quizSelectAnswer(2, 3, this)">
+          <img src="{{ 'quiz-age-18-29.jpg' | asset_url }}" alt="18-29" loading="lazy">
+          <span class="quiz-age-label">18-29</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(2, 2, this)">
+          <img src="{{ 'quiz-age-30-39.jpg' | asset_url }}" alt="30-39" loading="lazy">
+          <span class="quiz-age-label">30-39</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(2, 1, this)">
+          <img src="{{ 'quiz-age-40-49.jpg' | asset_url }}" alt="40-49" loading="lazy">
+          <span class="quiz-age-label">40-49</span>
+        </button>
+        <button class="quiz-age-card" onclick="quizSelectAnswer(2, 0, this)">
+          <img src="{{ 'quiz-age-50-plus.jpg' | asset_url }}" alt="50+" loading="lazy">
+          <span class="quiz-age-label">50+</span>
+        </button>
       </div>
     </div>
 
@@ -395,6 +407,52 @@
     gap: 12px;
     margin-top: 8px;
   }
+
+  /* Age image grid - Step 2 */
+  .quiz-age-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .quiz-age-card {
+    background: none;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: border-color 0.25s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .quiz-age-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+  }
+  .quiz-age-label {
+    display: block;
+    text-align: center;
+    padding: 8px 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    background: rgba(10, 11, 20, 0.85);
+  }
+  .quiz-age-card:hover {
+    border-color: rgba(77,124,254,0.4);
+    transform: scale(1.02);
+  }
+  .quiz-age-card:active,
+  .quiz-age-card.selected {
+    border-color: #4d7cfe;
+    box-shadow: 0 0 16px rgba(77,124,254,0.3);
+  }
   .quiz-option {
     width: 100%;
     padding: 16px 20px;
@@ -409,6 +467,52 @@
     cursor: pointer;
     text-align: left;
     transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Age image grid - Step 2 */
+  .quiz-age-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .quiz-age-card {
+    background: none;
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    transition: border-color 0.25s ease, transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .quiz-age-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+  }
+  .quiz-age-label {
+    display: block;
+    text-align: center;
+    padding: 8px 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    background: rgba(10, 11, 20, 0.85);
+  }
+  .quiz-age-card:hover {
+    border-color: rgba(77,124,254,0.4);
+    transform: scale(1.02);
+  }
+  .quiz-age-card:active,
+  .quiz-age-card.selected {
+    border-color: #4d7cfe;
+    box-shadow: 0 0 16px rgba(77,124,254,0.3);
   }
   .quiz-option {
     -webkit-tap-highlight-color: transparent;
@@ -740,6 +844,11 @@
     };
 
     window.quizSelectAnswer = function(step, answerIndex, btnEl) {
+      if (btnEl && btnEl.classList) {
+        var siblings = btnEl.parentElement.querySelectorAll('.quiz-age-card, .quiz-option');
+        siblings.forEach(function(s) { s.classList.remove('selected'); });
+        btnEl.classList.add('selected');
+      }
       var mapping = scoreMap[step];
       if (mapping && mapping.key) {
         var score = 0;
