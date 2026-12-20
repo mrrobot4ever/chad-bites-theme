@@ -105,16 +105,6 @@
       </div>
     </div>
 
-    <!-- STEP 6: When changes noticed -->
-    <div class="quiz-step" data-step="6">
-      <h2 class="quiz-heading">{{ section.settings.step6_question | default: "WHEN DID YOU START NOTICING CHANGES TO YOUR ENERGY AND DRIVE?" }}</h2>
-      <div class="quiz-options">
-        {% assign step6_answers = section.settings.step6_answers | default: "Over a year ago|In the past year|In the past few months|Not sure" | split: "|" %}
-        {% for answer in step6_answers %}
-          <button class="quiz-option" onclick="quizSelectAnswer(6, {{ forloop.index0 }}, this)">{{ answer }}</button>
-        {% endfor %}
-      </div>
-    </div>
 
     <!-- STEP 7: Expected results -->
     <div class="quiz-step" data-step="7">
@@ -871,7 +861,7 @@
         }
         quizScores[mapping.key] = score;
       }
-      var nextStep = (step === 3) ? 5 : step + 1;
+      var nextStep = (step === 3) ? 5 : (step === 5) ? 7 : step + 1;
       quizNext(nextStep);
     };
 
