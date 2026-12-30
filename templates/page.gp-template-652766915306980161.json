@@ -1,0 +1,24 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "gp_section_652766943526257488": {
+      "settings": {
+        "checksum": "a85a41eb5b5792b7421bed38912991e25e8d7b727c3257c000965a35c6604ae4_1_1_1_0_#FFFFFF_1",
+        "section_preload": "true"
+      },
+      "type": "gp-section-652766943526257488"
+    }
+  },
+  "order": [
+    "gp_section_652766943526257488"
+  ],
+  "layout": "theme.gempages.blank"
+}
